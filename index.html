@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конспект по аддитивной комбинаторике</title>
+<meta name="claude:search" content="Учебный конспект к экзамену по аддитивной комбинаторике: конспект-таблица теорем по неделям курса с формулировками, сутью, примерами и идеей доказательства, подробные разборы доказательств, задачи с решениями и словарь обозначений. Похоже на интерактивный учебник или справочник с фильтрами, поиском и формулами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e8ef);--mut:light-dark(#5b5f6b,#a3a7b6);--line:light-dark(#dfe1e7,#2a2d3d);--soft:light-dark(#f3f4f8,#161827);--acc:light-dark(#1d2bd8,#8c96ff);--band:light-dark(#1d2bd8,#1a1f6b);--warn:light-dark(#c1121f,#ff7b84);--ok:light-dark(#0b6b3a,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--acc)}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.warn{color:var(--warn);font-weight:600;cursor:help}
+.h{border-bottom:1.5px dotted var(--acc);border-radius:2px;padding:0 1px;cursor:pointer}
+.h::after{content:"?";display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;margin-left:2px;border-radius:50%;background:var(--acc);color:var(--bg);font:600 10px/1 Inter,sans-serif;vertical-align:super}
+.h.open{background:light-dark(#e4e7ff,#252a66)}.h:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hint{display:block;margin:8px 0;padding:10px 14px;border:1.5px solid var(--acc);border-radius:12px;background:light-dark(#f7f8ff,#121533);font:400 15px/1.55 Inter,system-ui,sans-serif;color:var(--ink);text-align:start;overflow-x:auto}
+.hint h5{font:600 15px/1.3 Inter,system-ui,sans-serif;margin:2px 40px 6px 0;color:var(--acc)}
+.hint p{margin:5px 0}.hint ol,.hint ul{margin:5px 0;padding-left:22px}.hint li{margin-bottom:3px}
+.hx{float:right;width:36px;height:36px;margin:-6px -8px 0 6px;border:0;border-radius:8px;background:none;color:var(--mut);font:400 24px/1 Inter,sans-serif;cursor:pointer}.hx:hover{background:var(--soft)}
+.more{font-size:14px}
+.bas{border-top:1px solid var(--line);padding:16px 0;max-width:860px}.bas h5{font:600 22px/1.2 Spectral,Georgia,serif;margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff}
+header h1{font-size:clamp(28px,4vw,44px);color:#fff}
+header p{margin:8px 0 0;max-width:70ch;color:#dfe3ff}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav a,nav span{padding:8px 14px;border-radius:999px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+nav a{background:rgba(255,255,255,.14);color:#fff}
+nav a.on{background:#fff;color:#1d2bd8;font-weight:600}
+nav span{color:#b9c0ff;border:1px dashed rgba(255,255,255,.35)}
+nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<header class="band">
+ <div class="wrap">
+  <h1>Аддитивная комбинаторика: конспект к экзамену</h1>
+  <p>Конспект всех теорем курса И. Д. Шкредова, подробные разборы, задачи с вебинаров и словарь. Готова неделя 5, остальные недели появятся по тому же образцу.</p>
+  <nav id="nav">
+   <a href="#t" data-v="t">Конспект</a>
+   <a href="#w5" data-v="w5">Неделя 5: анализ Фурье</a>
+   <a href="#w5-tasks" data-v="w5">Задачи недели 5</a>
+   <a href="#basics" data-v="basics">Основы</a>
+   <a href="#glossary" data-v="glossary">Словарь</a>
+   <span>Недели 1–4, 6–8 — в работе</span>
+  </nav>
+ </div>
+</header>
+
+<!-- =================== КОНСПЕКТ =================== -->
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.ctl input[type=search]{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;flex:1 1 260px}
+.ctl label{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px}
+.ctl select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.legend{font-size:14px;color:var(--mut);margin:0 0 12px}
+table.cs{border-collapse:collapse;width:100%;min-width:1100px;font-size:14.5px;line-height:1.5}
+table.cs th{position:sticky;top:0;background:var(--soft);text-align:left;font-weight:600;padding:10px;border-bottom:2px solid var(--line);font-size:13.5px}
+table.cs td{vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+table.cs td:nth-child(1){width:44px;text-align:center;color:var(--mut)}
+table.cs td:nth-child(2){width:160px}
+table.cs td:nth-child(3){width:250px}
+table.cs td:nth-child(7){width:88px}
+table.cs td:nth-child(8){width:56px;color:var(--acc);white-space:nowrap}
+table.cs b{font-weight:600}
+table.cs a.mini{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:500;white-space:nowrap}
+table.cs tr:target td{background:light-dark(#eef0ff,#1b1f45)}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--mut)}
+.empty{padding:20px;color:var(--mut)}
+@media(max-width:900px){table.cs{min-width:0;font-size:14px}table.cs thead{display:none}table.cs tr{display:grid;padding-block:12px;border-bottom:2px solid var(--line)}table.cs td{display:flow-root;border:0;padding:4px 0;padding-inline-start:7.5em;width:auto!important;text-align:start!important}table.cs td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}}
+</style>
+<main id="v-t" class="band" hidden>
+ <div class="wrap">
+  <div class="ctl">
+   <input type="search" id="q" placeholder="Поиск: «Парсеваль», «энергия», «Рот»…" aria-label="Поиск по конспекту">
+   <select id="wk" aria-label="Неделя"><option value="">Все недели</option><option value="5">Неделя 5</option></select>
+   <label><input type="checkbox" id="imp"> только ★★★</label>
+   <label><input type="checkbox" id="prf"> только доказанные на лекции</label>
+  </div>
+  <p class="legend">★★★ — точно спросят, ★★ — полезно знать, ★ — достаточно формулировки. ⚠ — на слайде в этом месте опечатка, в конспекте исправлено. Выражения, подчёркнутые пунктиром со знаком «?», раскрываются нажатием.</p>
+  <div class="scroll">
+  <table class="cs" id="cs">
+   <thead><tr><th>Нед.</th><th>Название</th><th>Формулировка</th><th>Суть простыми словами</th><th>Простой пример</th><th>Доказательство крупными мазками</th><th>На лекции</th><th>Важн.</th></tr></thead>
+   <tbody>
+
+<tr id="r-char" data-w="5" data-imp="3" data-pr="1">
+<td>5</td>
+<td><b>Характер группы, двойственная группа</b> (определение)<br><a class="mini" href="#w5-char-say">рассказать →</a></td>
+<td>Характер — гомоморфизм $\chi:G\to S^1$, т.е. $\chi(a+b)=\chi(a)\chi(b)$, $|\chi(x)|=1$. Все характеры образуют группу $\widehat G$; для конечной абелевой $G$ имеем $\widehat G\cong G$. Для $\mathbb Z_N$: $\chi_r(x)=e(rx/N)$, $r=0,\dots,N-1$.</td>
+<td>«Волна» на группе: способ намотать группу на окружность, согласованный со сложением. По таким волнам раскладывается любая функция.</td>
+<td>$\mathbb Z_4$: $\chi_1(x)=i^x$ даёт $1,i,-1,-i$; $\chi_2(x)=(-1)^x$.<br><a class="mini" href="#w5-char-ex">ещё примеры →</a></td>
+<td>$\chi(1)=z$ определяет всё: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-chiZN">$\chi(x)=z^x$, а $z^N=\chi(0)=1$</span>, значит $z=e(r/N)$. Получаем ровно $N$ характеров.<br><a class="mini" href="#w5-char-pr">подробно →</a></td>
+<td class="yes">определение</td><td>★★★</td></tr>
+
+<tr id="r-orth" data-w="5" data-imp="3" data-pr="1">
+<td>5</td>
+<td><b>Ортогональность характеров</b><br><a class="mini" href="#w5-orth-say">рассказать →</a></td>
+<td><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-orth-read">$\sum_{x\in G}\chi_1(x)\overline{\chi_2(x)}=N$</span> при $\chi_1=\chi_2$ и $0$ иначе. Двойственно: $\sum_{\chi\in\widehat G}\chi(a)\overline{\chi(b)}=N\cdot[a=b]$.</td>
+<td>Разные волны при суммировании по всей группе полностью гасят друг друга.</td>
+<td>$\mathbb Z_4$, $\chi_1$: $1+i-1-i=0$.<br><a class="mini" href="#w5-orth-ex">ещё примеры →</a></td>
+<td>Сдвиг $x\mapsto x+a$ не меняет сумму $\sigma$, но умножает её на $\chi_1(a)\overline{\chi_2(a)}\ne1$. Значит $\sigma=0$.<br><a class="mini" href="#w5-orth-pr">подробно →</a></td>
+<td class="yes">да</td><td>★★★</td></tr>
+
+<tr id="r-ft" data-w="5" data-imp="3" data-pr="1">
+<td>5</td>
+<td><b>Преобразование Фурье</b> на конечной группе (определение)<br><a class="mini" href="#w5-ft-say">рассказать →</a></td>
+<td><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-ft-def">$\widehat f(r)=\sum_{x}f(x)\overline{\chi_r(x)}$</span>; в $\mathbb Z_N$: $\widehat f(r)=\sum_x f(x)e(-rx/N)$. Для множества $A$: $\widehat A(r)=\sum_{x\in A}e(-rx/N)$, $\widehat A(0)=|A|$, $|\widehat A(r)|\le|A|$.</td>
+<td>$\widehat A(r)$ показывает, насколько неравномерно $A$ лежит «вдоль волны $r$». Большой коэффициент при $r\ne0$ — признак структуры.</td>
+<td>$A=\{0,1\}\subset\mathbb Z_4$: $\widehat A=(2,\ 1-i,\ 0,\ 1+i)$.<br><a class="mini" href="#w5-ft-ex">ещё примеры →</a></td>
+<td>Свойства сразу из определения: при $r=0$ все слагаемые равны $1$; $|\cdot|\le$ сумма модулей; для вещественной $f$ $\widehat f(-r)=\overline{\widehat f(r)}$.<br><a class="mini" href="#w5-ft-pr">подробно →</a></td>
+<td class="yes">определение</td><td>★★★</td></tr>
+
+<tr id="r-pars" data-w="5" data-imp="3" data-pr="1">
+<td>5</td>
+<td><b>Парсеваль, Планшерель, формула обращения</b><br><a class="mini" href="#w5-pars-say">рассказать →</a></td>
+<td>$\sum_x f(x)\overline{g(x)}=\frac1N\sum_r\widehat f(r)\overline{\widehat g(r)}$; $\ \sum_x|f(x)|^2=\frac1N\sum_r|\widehat f(r)|^2$; $\ f(x)=\frac1N\sum_r\widehat f(r)\chi_r(x)$.</td>
+<td>Фурье — «поворот системы координат»: скалярные произведения сохраняются (с множителем $1/N$), и функцию можно восстановить.</td>
+<td>$A=\{0,1\}\subset\mathbb Z_4$: $\sum A^2=2$ и $\frac14(4+2+0+2)=2$.<br><a class="mini" href="#w5-pars-ex">ещё примеры →</a></td>
+<td>Раскрыть $\widehat f,\widehat g$ по определению, поменять порядок сумм, применить двойственную ортогональность: выживают только слагаемые с $x=y$.<br><a class="mini" href="#w5-pars-pr">подробно →</a></td>
+<td class="yes">да</td><td>★★★</td></tr>
+
+<tr id="r-conv" data-w="5" data-imp="3" data-pr="1">
+<td>5</td>
+<td><b>Свёртка</b> и её преобразование Фурье<br><a class="mini" href="#w5-conv-say">рассказать →</a></td>
+<td>$(f*g)(x)=\sum_y f(y)g(x-y)$, $\ \widehat{f*g}=\widehat f\,\widehat g$. Для множеств $(A*B)(x)=r_{A+B}(x)=\#\{(a,b):a+b=x\}$, и $(A*B)(x)>0\iff x\in A+B$.</td>
+<td>Свёртка индикаторов считает, сколькими способами $x$ раскладывается в сумму. Фурье превращает эту сложную операцию в обычное умножение.</td>
+<td>$A=B=\{0,1,2\}$: $r_{A+A}=1,2,3,2,1$ на $0,\dots,4$.<br><a class="mini" href="#w5-conv-ex">ещё примеры →</a></td>
+<td>Подставить определение, заменить $x=y+z$, сумма распадается в произведение двух сумм.<br><a class="mini" href="#w5-conv-pr">подробно →</a></td>
+<td class="yes">да</td><td>★★★</td></tr>
+
+<tr id="r-energy" data-w="5" data-imp="3" data-pr="1">
+<td>5</td>
+<td><b>Аддитивная энергия</b> через Фурье<br><a class="mini" href="#w5-energy-say">рассказать →</a></td>
+<td>$E(A)=\#\{a_1+a_2=a_3+a_4\}=\sum_x(A*A)(x)^2=\frac1N\sum_r|\widehat A(r)|^4$. В частности $E(A)\ge|A|^4/N$.<br><span class="warn" title="На слайде записано иначе">⚠</span></td>
+<td>Энергия измеряет, как часто суммы совпадают. Много совпадений — много аддитивной структуры.</td>
+<td>$E(\{0,1,2\})=19$, $E(\{0,1,3\})=15$.<br><a class="mini" href="#w5-energy-ex">ещё примеры →</a></td>
+<td>Энергия — это $\sum r(x)^2$ для $r=A*A$. Парсеваль для $r$ и $\widehat r=\widehat A^2$ дают четвёртую степень.<br><a class="mini" href="#w5-energy-pr">подробно →</a></td>
+<td class="yes">да</td><td>★★★</td></tr>
+
+<tr id="r-count" data-w="5" data-imp="3" data-pr="1">
+<td>5</td>
+<td><b>Число решений линейного уравнения</b> через Фурье<br><a class="mini" href="#w5-count-say">рассказать →</a></td>
+<td>$\#\{a_1+\dots+a_k=0,\ a_j\in A_j\}=\frac1N\sum_r\widehat{A_1}(r)\cdots\widehat{A_k}(r)$. Для $x+y=2z$: $\frac1N\sum_r\widehat A(r)\widehat B(r)\widehat C(-2r)$.</td>
+<td>Слагаемое $r=0$ — «ожидаемое» число решений, как у случайных множеств. Остальные $r$ — поправка, её надо оценить.</td>
+<td>$\mathbb Z_5$, $A=B=C=\{0,1\}$, $x+y=2z$: решений 2 (тривиальные), формула даёт 2.<br><a class="mini" href="#w5-count-ex">ещё примеры →</a></td>
+<td>Индикатор нуля: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-ind-zero">$[s=0]=\frac1N\sum_r e(rs/N)$</span>. Подставить и разложить в произведение сумм.<br><a class="mini" href="#w5-count-pr">подробно →</a></td>
+<td class="yes">да</td><td>★★★</td></tr>
+
+<tr id="r-ap" data-w="5" data-imp="2" data-pr="1">
+<td>5</td>
+<td><b>Преобразование Фурье прогрессии</b><br><a class="mini" href="#w5-ap-say">рассказать →</a></td>
+<td>$P=\{a,a+d,\dots,a+(n-1)d\}\subseteq\mathbb Z_N$: $|\widehat P(r)|\le\min\bigl(n,\ \tfrac{1}{2\|dr/N\|}\bigr)$. При $(d,N)=1$: $\frac1N\sum_r|\widehat P(r)|\ll\log N$.<br><span class="warn" title="На слайде записано иначе">⚠</span></td>
+<td>Прогрессия заметно «видна» лишь немногим волнам; сумма модулей всех коэффициентов — всего логарифм.</td>
+<td>$N=101$, $P=\{0,\dots,9\}$: оценка верна при всех $r$; $\frac1N\sum|\widehat P|\approx1{,}9$.<br><a class="mini" href="#w5-ap-ex">ещё примеры →</a></td>
+<td>Сумма геометрической прогрессии; числитель $\le2$, знаменатель $|1-e(\theta)|\ge4\|\theta\|$. Сумма $\sum 1/s$ — гармонический ряд.<br><a class="mini" href="#w5-ap-pr">подробно →</a></td>
+<td class="yes">да</td><td>★★</td></tr>
+
+<tr id="r-unif" data-w="5" data-imp="3" data-pr="1">
+<td>5</td>
+<td><b>α-равномерное множество</b> (определение)<br><a class="mini" href="#w5-unif-say">рассказать →</a></td>
+<td>$f$ α-равномерна, если $\|\widehat f\|_\infty\le\alpha N$. Множество $A$, $|A|=\delta N$, α-равномерно, если такова $f_A=A-\delta$; эквивалентно $|\widehat A(r)|\le\alpha N$ при всех $r\ne0$.</td>
+<td>Количественная «случайность»: ни одна волна не видит $A$ неравномерно.</td>
+<td>Случайное $A\subset\mathbb Z_{101}$ плотности $\approx0{,}28$: $\max_{r\ne0}|\widehat A(r)|\approx0{,}1N$.<br><a class="mini" href="#w5-unif-ex">ещё примеры →</a></td>
+<td>Вычитание $\delta$ убирает тривиальный пик $\widehat A(0)=|A|$ и не меняет остальные коэффициенты.<br><a class="mini" href="#w5-unif-pr">подробно →</a></td>
+<td class="yes">определение</td><td>★★★</td></tr>
+
+<tr id="r-unifap" data-w="5" data-imp="2" data-pr="1">
+<td>5</td>
+<td><b>Равномерное множество в прогрессиях</b><br><a class="mini" href="#w5-unifap-say">рассказать →</a></td>
+<td>Если $A\subseteq\mathbb Z_N$ α-равномерно, $P$ — прогрессия с шагом, взаимно простым с $N$, то $|A\cap P|=\delta|P|+O(\alpha N\log N)$.<br><span class="warn" title="На слайде записано иначе">⚠</span></td>
+<td>Равномерное множество получает в каждой длинной прогрессии «честную долю».</td>
+<td>$N=10^6$, $\delta=0{,}3$, $\alpha=10^{-3}$: ошибка $\approx14\,000$, значит оценка содержательна для $|P|\gg5\cdot10^4$.<br><a class="mini" href="#w5-unifap-ex">ещё примеры →</a></td>
+<td>Планшерель для $A$ и $P$: слагаемое $r=0$ даёт $\delta|P|$, остальное $\le\alpha\sum|\widehat P|\ll\alpha N\log N$.<br><a class="mini" href="#w5-unifap-pr">подробно →</a></td>
+<td class="yes">да</td><td>★★</td></tr>
+
+<tr id="r-subsp" data-w="5" data-imp="2" data-pr="1">
+<td>5</td>
+<td><b>Фурье подпространства</b> в $\mathbb F_p^n$<br><a class="mini" href="#w5-subsp-say">рассказать →</a></td>
+<td>Для подпространства $H\le\mathbb F_p^n$: $\widehat H(r)=|H|$ при $r\in H^\perp$ и $0$ иначе, т.е. $\widehat H=|H|\cdot H^\perp$. Для сдвига $H+x$ модуль тот же.</td>
+<td>Подпространства — самые «структурные» множества: весь их Фурье сосредоточен ровно на аннуляторе.</td>
+<td>$\mathbb F_3^2$, $H=\{(0,t)\}$: $\widehat H=3$ на $\{(s,0)\}$, иначе $0$.<br><a class="mini" href="#w5-subsp-ex">ещё примеры →</a></td>
+<td>При $r\in H^\perp$ все слагаемые равны 1. Иначе $x\mapsto e(-\langle x,r\rangle/p)$ — нетривиальный характер группы $H$, и сумма равна 0.<br><a class="mini" href="#w5-subsp-pr">подробно →</a></td>
+<td class="yes">да</td><td>★★</td></tr>
+
+<tr id="r-cnt" data-w="5" data-imp="3" data-pr="1">
+<td>5</td>
+<td><b>Лемма о подсчёте</b> (равномерный случай)<br><a class="mini" href="#w5-cnt-say">рассказать →</a></td>
+<td>$|G|=N$ нечётно, $|A|=\delta N$, $|B|=\beta N$, $|C|=\gamma N$. Если $A$ $\tfrac{\delta\sqrt{\beta\gamma}}2$-равномерно и $N>\tfrac2{\beta\gamma}$, то у $x+y=2z$ ($x\in A,y\in B,z\in C$) есть решение с различными $x,y,z$; решений $\ge\tfrac12\delta\beta\gamma N^2$.</td>
+<td>Равномерное множество содержит примерно столько же прогрессий длины 3, сколько случайное.</td>
+<td>$\mathbb F_3^{10}$ ($N=59\,049$), $\delta=0{,}1$: решений $\ge\delta^3N^2/2\approx1{,}7\cdot10^6$, а тривиальных лишь $|A|\approx5900$.<br><a class="mini" href="#w5-cnt-ex">ещё примеры →</a></td>
+<td>Формула числа решений; $r=0$ даёт $\delta\beta\gamma N^2$. Ошибку оцениваем через $\max|\widehat A|$, Коши–Буняковского и Парсеваля.<br><a class="mini" href="#w5-cnt-pr">подробно →</a></td>
+<td class="yes">да</td><td>★★★</td></tr>
+
+<tr id="r-incr" data-w="5" data-imp="3" data-pr="1">
+<td>5</td>
+<td><b>Лемма о приросте плотности</b> (неравномерный случай, $\mathbb F_3^n$)<br><a class="mini" href="#w5-incr-say">рассказать →</a></td>
+<td>Если $A\subseteq\mathbb F_3^n$, $|A|=\delta N$, не α-равномерно, то есть гиперплоскость $H$ и сдвиг $x$ с $|A\cap(H+x)|\ge(\delta+\alpha/2)|H|$.</td>
+<td>Большой коэффициент — волна видит $A$ неравномерно. Волна постоянна на трёх параллельных гиперплоскостях, и в одной из них $A$ гуще.</td>
+<td>$A=\{0,1\}^2\subset\mathbb F_3^2$, $\delta=4/9$: при $r=(1,0)$ в слоях $x_1=0,1,2$ лежит $2,2,0$ точек, плотность $2/3>4/9$.<br><a class="mini" href="#w5-incr-ex">ещё примеры →</a></td>
+<td>$\widehat f(r)=a_0+\omega^{-1}a_1+\omega^{-2}a_2$, где $a_j$ — избытки в слоях. $\sum a_j=0$, $\sum|a_j|\ge\alpha N$; <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-tt">трюк $|t|+t$</span> даёт положительный избыток.<br><a class="mini" href="#w5-incr-pr">подробно →</a></td>
+<td class="yes">да</td><td>★★★</td></tr>
+
+<tr id="r-rothF3" data-w="5" data-imp="3" data-pr="1">
+<td>5</td>
+<td><b>Теорема Рота в $\mathbb F_3^n$</b> (Мешулам)<br><a class="mini" href="#w5-rothF3-say">рассказать →</a></td>
+<td>Если $A\subseteq\mathbb F_3^n$ не содержит нетривиальных решений $x+y=2z$, то $|A|=O(3^n/n)=O(N/\log N)$.<br><span class="warn" title="На слайде записано иначе">⚠</span></td>
+<td>Множество без прогрессий не может выглядеть случайным, поэтому где-то оно гуще. Переходим туда и повторяем; плотность не превысит 1, а пространство убывает лишь в 3 раза за шаг.</td>
+<td>$n=2$: максимум 4 точки из 9 ($\{0,1\}^2$); $n=3$: 9 из 27; $n=4$: 20 из 81 (игра SET).<br><a class="mini" href="#w5-rothF3-ex">ещё примеры →</a></td>
+<td>Без прогрессий ⇒ не равномерно (иначе по лемме о подсчёте много решений) ⇒ прирост $\delta^2/4$ на гиперплоскости ⇒ итерация не более $8/\delta$ раз. Пространство должно оставаться больше $2\delta^{-2}$ ⇒ $\delta\ll1/n$.<br><a class="mini" href="#w5-rothF3-pr">подробно →</a></td>
+<td class="yes">да</td><td>★★★</td></tr>
+
+<tr id="r-roth" data-w="5" data-imp="3" data-pr="0">
+<td>5</td>
+<td><b>Теорема Рота</b> (1953) в $[N]$<br><a class="mini" href="#w5-roth-say">рассказать →</a></td>
+<td>Если $A\subseteq\{1,\dots,N\}$ без прогрессий длины 3, то $|A|=O\!\left(\frac{N}{\log\log N}\right)$.</td>
+<td>Тот же план, что в $\mathbb F_3^n$, но вместо гиперплоскостей — длинные подпрогрессии. Они короче (корень из длины), отсюда двойной логарифм.</td>
+<td>Множество чисел без цифры 2 в троичной записи не содержит прогрессий длины 3 и имеет размер $N^{\log_3 2}\approx N^{0{,}63}=o(N)$.<br><a class="mini" href="#w5-roth-ex">ещё примеры →</a></td>
+<td>На лекции 5 только формулировка; доказательство — неделя 6.<br><a class="mini" href="#w5-roth-pr">подробно →</a></td>
+<td class="no">в лекции 6</td><td>★★★</td></tr>
+
+<tr id="r-bloom" data-w="5" data-imp="1" data-pr="0">
+<td>5</td>
+<td><b>Блум (2014)</b> и современные оценки<br><a class="mini" href="#w5-bloom-say">рассказать →</a></td>
+<td>$|A|=O\!\left(N\frac{(\log\log N)^4}{\log N}\right)$. Сейчас известно больше: Келли–Мека (2023) $|A|\le N e^{-c(\log N)^{1/12}}$, у Блума–Сисаска показатель $1/9$.</td>
+<td>Улучшения оценки Рота. Снизу (Беренд, неделя 6) есть пример размера $Ne^{-c\sqrt{\log N}}$.</td>
+<td>—</td>
+<td>Без доказательства.<br><a class="mini" href="#w5-bloom-pr">подробно →</a></td>
+<td class="no">нет</td><td>★</td></tr>
+
+<tr id="r-bk" data-w="5" data-imp="1" data-pr="0">
+<td>5</td>
+<td><b>Бэйтман–Кац (2011)</b><br><a class="mini" href="#w5-bk-say">рассказать →</a></td>
+<td>Множество $A\subseteq\mathbb F_3^n$ без решений $x+y=2z$ имеет размер $O(3^n/n^{1+c})$, где $c>0$ — абсолютная константа.</td>
+<td>Первый «пробой» барьера $3^n/n$ из доказательства Мешулама.</td>
+<td>—</td>
+<td>Без доказательства.<br><a class="mini" href="#w5-bk-pr">подробно →</a></td>
+<td class="no">нет</td><td>★</td></tr>
+
+<tr id="r-capset" data-w="5" data-imp="2" data-pr="0">
+<td>5</td>
+<td><b>Cap set: Крут–Лев–Пах, Элленберг–Гейсвейт (2016)</b><br><a class="mini" href="#w5-capset-say">рассказать →</a></td>
+<td>Множество $A\subseteq\mathbb F_3^n$ без решений $x+y=2z$ имеет размер $\ll2{,}756^n$.</td>
+<td>Экспоненциально лучше любой оценки Фурье-методом: доля таких множеств убывает как $(0{,}92)^n$. Метод — полиномы (тензорный ранг).</td>
+<td>$\{0,1\}^n$ даёт $2^n$, произведения 20-точечного множества из $\mathbb F_3^4$ дают $\approx2{,}11^n$.<br><a class="mini" href="#w5-capset-ex">ещё примеры →</a></td>
+<td>Без доказательства (полиномиальный метод).<br><a class="mini" href="#w5-capset-pr">подробно →</a></td>
+<td class="no">нет</td><td>★★</td></tr>
+
+   </tbody>
+  </table>
+  </div>
+  <p class="empty" id="none" hidden>Ничего не найдено. Измените поиск или фильтры.</p>
+ </div>
+</main>
+
+<!-- =================== НЕДЕЛЯ 5 =================== -->
+<style>
+#v-w5 .lead{max-width:72ch;font-size:17px}
+.conv{background:var(--soft);border-radius:14px;padding:16px 18px;margin:20px 0;max-width:900px}
+.conv h3{font-size:20px;margin-bottom:6px}
+.conv ul{margin:6px 0 0;padding-left:20px}
+.map{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:18px 0 8px}
+.map a{background:var(--band);color:#fff;text-decoration:none;padding:8px 12px;border-radius:10px;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+.map i{color:var(--mut);font-style:normal}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;margin:10px 0 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+article{border-top:2px solid var(--ink);padding-top:22px;margin-top:44px;max-width:900px}
+article h2{font-size:clamp(26px,3vw,34px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;font-size:13.5px}
+.meta span{padding:4px 10px;border-radius:999px;background:var(--soft)}
+.stmt{border-left:4px solid var(--acc);background:var(--soft);padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+.say{background:light-dark(#eef0ff,#161a44);border-radius:14px;padding:14px 18px;margin:12px 0}
+.say h3,article h3{font-size:21px;margin:22px 0 8px}
+.say h3{margin-top:4px}
+.say h4,article h4{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:15px;margin:12px 0 4px}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:8px 0;background:var(--bg)}
+summary{cursor:pointer;padding:11px 0;font-weight:500;display:list-item}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+details>div{padding-bottom:10px}
+.pre{font-size:15px;color:var(--mut)}
+ol.steps{padding-left:22px}
+ol.steps>li{margin-bottom:12px}
+.why{display:block;color:var(--mut);font-size:15px;margin-top:3px}
+.why::before{content:"Почему: ";font-weight:600;color:var(--acc)}
+.trap{border:1px solid var(--warn);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}
+.trap b{color:var(--warn)}
+.ex{margin:8px 0;padding-left:14px;border-left:2px solid var(--line)}
+.back{display:inline-block;margin-top:18px;font-size:14.5px}
+.math-wide{overflow-x:auto;overflow-y:hidden}
+</style>
+<section id="v-w5" class="band" hidden>
+<div class="wrap">
+ <h1 style="font-size:clamp(30px,4vw,44px)">Неделя 5. Анализ Фурье и теорема Рота в $\mathbb F_3^n$</h1>
+ <p class="lead">Главная идея недели: любое множество раскладывается по «волнам» (характерам). Если все волны видят множество одинаково, оно похоже на случайное и содержит много прогрессий. Если какая-то волна видит его неравномерно, множество гуще на части пространства. Из этой дихотомии выводится теорема Рота.</p>
+ <p class="lead" style="font-size:16px;color:var(--mut)">Как читать: выражение, подчёркнутое пунктиром со знаком «?», раскрывается нажатием — под строкой появится подробное пояснение. Повторное нажатие или × его закрывает. Самые базовые вещи (комплексные числа, суммы, неравенства) собраны на странице <a href="#basics">«Основы»</a>.</p>
+
+ <div class="map">
+  <a href="#w5-char">Характеры</a><i>→</i><a href="#w5-orth">Ортогональность</a><i>→</i><a href="#w5-ft">Фурье</a><i>→</i><a href="#w5-pars">Парсеваль</a><i>→</i><a href="#w5-conv">Свёртка</a><i>→</i><a href="#w5-count">Число решений</a><i>→</i><a href="#w5-unif">Равномерность</a><i>→</i><a href="#w5-cnt">Подсчёт</a><i>+</i><a href="#w5-incr">Прирост</a><i>→</i><a href="#w5-rothF3">Рот в $\mathbb F_3^n$</a>
+ </div>
+
+ <div class="conv">
+  <h3>Соглашения (держите перед глазами)</h3>
+  <ul>
+   <li>$G$ — конечная абелева группа, $|G|=N$. Чаще всего $G=\mathbb Z_N$ или $G=\mathbb F_3^n$ (тогда $N=3^n$).</li>
+   <li>$e(t)=e^{2\pi i t}$; $\ \|t\|$ — расстояние от $t$ до ближайшего целого.</li>
+   <li>$A(x)$ — индикатор множества: $1$ на $A$, $0$ вне $A$. Плотность $\delta=|A|/N$.</li>
+   <li>$\widehat f(r)=\sum_x f(x)\overline{\chi_r(x)}$ — <b>без</b> деления на $N$; поэтому в Парсевале стоит $\frac1N$. У Жао нормировка другая (средние вместо сумм), формулы отличаются множителями $N$.</li>
+   <li>«Прогрессия длины 3» = нетривиальное решение $x+y=2z$, т.е. $x,z,y$ — прогрессия с ненулевым шагом.</li>
+  </ul>
+ </div>
+
+ <div class="toc" id="w5-toc">
+  <a href="#w5-char">Характеры</a><a href="#w5-orth">Ортогональность</a><a href="#w5-ft">Фурье</a><a href="#w5-pars">Парсеваль</a><a href="#w5-conv">Свёртка</a><a href="#w5-energy">Энергия</a><a href="#w5-count">Число решений</a><a href="#w5-ap">Фурье прогрессии</a><a href="#w5-unif">Равномерность</a><a href="#w5-unifap">Равномерность и прогрессии</a><a href="#w5-subsp">Подпространства</a><a href="#w5-cnt">Лемма о подсчёте</a><a href="#w5-incr">Прирост плотности</a><a href="#w5-rothF3">Рот в $\mathbb F_3^n$</a><a href="#w5-roth">Рот в $[N]$</a><a href="#w5-bloom">Блум</a><a href="#w5-bk">Бэйтман–Кац</a><a href="#w5-capset">Cap set</a><a href="#w5-tasks"><b>Задачи 5.1–5.6</b></a>
+ </div>
+
+<!-- ---------- Характеры ---------- -->
+<article id="w5-char">
+ <h2>Характер группы, двойственная группа</h2>
+ <div class="meta"><span>★★★</span><span>определение с лекции</span></div>
+ <div class="say" id="w5-char-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Характер — это гомоморфизм группы в единичную окружность комплексной плоскости: $\chi(a+b)=\chi(a)\chi(b)$. Для $\mathbb Z_N$ это ровно $N$ функций $x\mapsto e^{2\pi i rx/N}$. Они играют роль синусов и косинусов: по ним раскладывается любая функция на группе.</p>
+  <h4>За 2 минуты</h4>
+  <ol>
+   <li>Определение и свойства: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-chi0">$\chi(0)=1$</span>, $|\chi|=1$, <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-conj-chi">$\overline{\chi(x)}=\chi(-x)$</span>.</li>
+   <li>Характеры образуют группу $\widehat G$ относительно поточечного умножения; для конечной абелевой $G$ она изоморфна $G$.</li>
+   <li>Примеры: $\mathbb Z_N$ — $e(rx/N)$; $\mathbb F_p^n$ — $e(\langle a,x\rangle/p)$; $\mathbb Z$ — $e(n\theta)$, $\theta\in[0,1)$.</li>
+   <li>Зачем: характеры ортогональны, поэтому дают базис, в котором сложение множеств превращается в умножение.</li>
+  </ol>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Сколько характеров у $\mathbb Z_N$ и почему именно столько?</summary><div>Ровно $N$. Характер определяется значением $z=\chi(1)$, потому что $\chi(x)=\chi(1+\dots+1)=z^x$. Из $N\cdot1=0$ получаем $z^N=\chi(0)=1$, то есть $z$ — корень степени $N$ из единицы: $z=e(r/N)$, $r=0,\dots,N-1$.</div></details>
+  <details><summary>Почему $\chi(0)=1$ и $|\chi(x)|=1$?</summary><div>$\chi(0)=\chi(0+0)=\chi(0)^2$, а $\chi(0)\ne0$, значит $\chi(0)=1$. Модуль равен 1 по определению (значения лежат на $S^1$). Для конечной группы это и так следует: $\chi(x)^N=\chi(Nx)=\chi(0)=1$.</div></details>
+  <details><summary>Чем характеры $\mathbb F_3^n$ удобны в теореме Рота?</summary><div>Характер $\chi_r(x)=e(\langle x,r\rangle/3)$ принимает 3 значения и постоянен на каждой из трёх параллельных гиперплоскостей $\{\langle x,r\rangle=j\}$. Поэтому большой коэффициент Фурье сразу указывает гиперплоскость, где множество гуще.</div></details>
+  <details><summary>Какова двойственная группа к $\mathbb Z$?</summary><div>Окружность $\mathbb R/\mathbb Z$: характеры $n\mapsto e(n\theta)$, $\theta\in[0,1)$. Она не изоморфна $\mathbb Z$ (бесконечная группа), но $\widehat{\widehat G}\cong G$ всегда (двойственность Понтрягина).</div></details>
+ </div>
+ <p class="pre">Нужно знать заранее: комплексные числа на единичной окружности, $e^{i\varphi}$, корни из единицы.</p>
+ <div class="stmt">Пусть $G$ — абелева группа. <b>Характер</b> — отображение <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-circle">$\chi:G\to S^1=\{z\in\mathbb C:|z|=1\}$</span> с $\chi(a+b)=\chi(a)\chi(b)$. Характер $\chi\equiv1$ — главный. Характеры образуют группу $\widehat G$ с операцией $(\chi_1\chi_2)(x)=\chi_1(x)\chi_2(x)$. Если $G$ конечна, то <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-Ghat">$\widehat G\cong G$</span>, в частности $|\widehat G|=N$.</div>
+
+ <h3 id="w5-char-ex">Примеры</h3>
+ <div class="ex"><b>$\mathbb Z_4$.</b> Четыре характера <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-i-powers">$\chi_r(x)=i^{rx}$</span>: $\chi_0=(1,1,1,1)$, $\chi_1=(1,i,-1,-i)$, $\chi_2=(1,-1,1,-1)$, $\chi_3=(1,-i,-1,i)$. Заметьте $\chi_3=\overline{\chi_1}$ и <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-chi-mult">$\chi_1\chi_2=\chi_3$</span>: характеры действительно образуют группу, изоморфную $\mathbb Z_4$.</div>
+ <div class="ex"><b>$\mathbb F_2^n$.</b> $\chi_a(x)=(-1)^{\langle a,x\rangle}$, $a\in\mathbb F_2^n$. Все значения — $\pm1$. Например, при $n=2$, $a=(1,1)$: $\chi_a=+1$ на $(0,0),(1,1)$ и $-1$ на $(1,0),(0,1)$.</div>
+ <div class="ex"><b>$\mathbb F_3^n$.</b> $\chi_r(x)=\omega^{\langle r,x\rangle}$, <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-omega">$\omega=e(1/3)$</span>. Значения: $1,\omega,\omega^2$, каждое на своей гиперплоскости.</div>
+ <div class="ex"><b>Не характер.</b> $x\mapsto e(x^2/N)$ на $\mathbb Z_N$: $\chi(1+1)=e(4/N)$, но $\chi(1)^2=e(2/N)$.</div>
+
+ <h3 id="w5-char-pr">Доказательство свойств и описание характеров $\mathbb Z_N$</h3>
+ <p><b>Идея в одной фразе:</b> характер циклической группы целиком определяется значением на образующей.</p>
+ <ol class="steps">
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-chi0">$\chi(0)=\chi(0)^2$ и $\chi(0)\ne0$ ⇒ $\chi(0)=1$</span>.</li>
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-conj-chi">$\chi(x)\chi(-x)=\chi(0)=1$ ⇒ $\chi(-x)=\chi(x)^{-1}=\overline{\chi(x)}$</span>.<span class="why">для $|z|=1$ обратное число совпадает с сопряжённым: $z\bar z=|z|^2=1$.</span></li>
+  <li>В $\mathbb Z_N$: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-chiZN">$\chi(x)=\chi(1)^x$, а $\chi(1)^N=\chi(N\cdot1)=\chi(0)=1$</span>. Значит $\chi(1)=e(r/N)$ для некоторого $r$, и $\chi=\chi_r$.</li>
+  <li>Обратно, каждая $\chi_r(x)=e(rx/N)$ — характер: $e(r(a+b)/N)=e(ra/N)e(rb/N)$; при $x\equiv x'\pmod N$ значения совпадают.<span class="why"><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-circle">$e(rN/N)=e(r)=1$</span>, поэтому функция корректно определена по модулю $N$.</span></li>
+  <li>Для общей конечной абелевой группы ($\cong\mathbb Z_{N_1}\times\dots\times\mathbb Z_{N_k}$) характеры — произведения характеров сомножителей (на лекции без доказательства).</li>
+ </ol>
+ <details><summary>Проверь себя: является ли $x\mapsto e(2x/N)$ характером $\mathbb Z_N$? А $x\mapsto e(x/(2N))$?</summary><div>Первая — да, это $\chi_2$. Вторая — нет: она не определена корректно на $\mathbb Z_N$, так как $e(N/(2N))=-1\ne1=e(0)$.</div></details>
+ <a class="back" href="#r-char">← к конспекту</a>
+</article>
+
+<!-- ---------- Ортогональность ---------- -->
+<article id="w5-orth">
+ <h2>Ортогональность характеров</h2>
+ <div class="meta"><span>★★★</span><span>доказывалось на лекции</span></div>
+ <div class="say" id="w5-orth-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Сумма $\chi_1(x)\overline{\chi_2(x)}$ по всей группе равна $N$, если характеры совпадают, и нулю иначе. Доказательство — сдвиг переменной: сумма не меняется, но умножается на число, отличное от 1, значит она ноль. Есть и двойственная версия: сумма по характерам $\chi(a)\overline{\chi(b)}$ равна $N[a=b]$.</p>
+  <h4>За 2 минуты</h4>
+  <ol>
+   <li>Обозначить $\sigma=\sum_x\chi_1(x)\overline{\chi_2(x)}$.</li>
+   <li>Если $\chi_1\ne\chi_2$, найти $a$ с $\chi_1(a)\ne\chi_2(a)$.</li>
+   <li>Замена $x\to x+a$ — биекция группы, поэтому $\sigma=\chi_1(a)\overline{\chi_2(a)}\,\sigma$.</li>
+   <li>Множитель $\ne1$ ⇒ $\sigma=0$. Двойственная формула — то же самое на группе $\widehat G$.</li>
+  </ol>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Почему $\chi_1(a)\overline{\chi_2(a)}\ne1$, если $\chi_1(a)\ne\chi_2(a)$?</summary><div>Так как $|\chi_2(a)|=1$, имеем $\overline{\chi_2(a)}=\chi_2(a)^{-1}$. Произведение $\chi_1(a)\chi_2(a)^{-1}=1$ ровно тогда, когда $\chi_1(a)=\chi_2(a)$.</div></details>
+  <details><summary>Где используется конечность группы?</summary><div>Сумма по всей группе должна быть определена (конечна), а сдвиг $x\mapsto x+a$ должен быть перестановкой слагаемых. Для $\mathbb Z$ сумма бесконечна; там вместо неё интеграл по окружности.</div></details>
+  <details><summary>Как доказать двойственную ортогональность для $\mathbb Z_N$ напрямую?</summary><div>$\sum_{r=0}^{N-1}e(r(a-b)/N)$ — геометрическая прогрессия со знаменателем $q=e((a-b)/N)$. Если $a\ne b$, то $q\ne1$, $q^N=1$, и сумма $\frac{q^N-1}{q-1}=0$. Если $a=b$, все слагаемые равны 1, сумма $N$.</div></details>
+ </div>
+ <p class="pre">Нужно знать заранее: <a href="#w5-char">характеры</a>.</p>
+ <div class="stmt">Для характеров конечной абелевой группы (<span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-orth-read">как читать формулу</span>): $\displaystyle\sum_{x\in G}\chi_1(x)\overline{\chi_2(x)}=\begin{cases}N,&\chi_1=\chi_2\\0,&\chi_1\ne\chi_2\end{cases}$ и $\displaystyle\sum_{\chi\in\widehat G}\chi(a)\overline{\chi(b)}=\begin{cases}N,&a=b\\0,&a\ne b.\end{cases}$</div>
+ <h3 id="w5-orth-ex">Примеры</h3>
+ <div class="ex"><b>$\mathbb Z_4$, $\chi_1$ против главного:</b> $1+i+(-1)+(-i)=0$. Геометрически: вершины квадрата на окружности, их центр масс в нуле.</div>
+ <div class="ex"><b>$\mathbb Z_N$, $r\ne0$:</b> <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-roots">$\sum_x e(rx/N)=0$</span>. При $(r,N)=1$ это сумма всех корней степени $N$ из 1 — вершин правильного $N$-угольника.</div>
+ <div class="ex"><b>$\mathbb F_2^n$, $a\ne0$:</b> $\sum_x(-1)^{\langle a,x\rangle}=0$, потому что ровно у половины векторов $\langle a,x\rangle=0$.</div>
+ <div class="ex"><b>Двойственная, $\mathbb Z_4$, $a=1$, $b=3$:</b> $\sum_r i^{r}\,\overline{i^{3r}}=\sum_r i^{-2r}=1-1+1-1=0$.</div>
+ <h3 id="w5-orth-pr">Подробное доказательство</h3>
+ <p><b>Идея в одной фразе:</b> сумма, которая не меняется при сдвиге, но при этом умножается на число $\ne1$, обязана быть нулём.</p>
+ <ol class="steps">
+  <li>Случай $\chi_1=\chi_2$: слагаемые равны $|\chi_1(x)|^2=1$, сумма $N$.</li>
+  <li>Пусть $\chi_1\ne\chi_2$; тогда есть $a$ с $\chi_1(a)\ne\chi_2(a)$. Положим $\sigma=\sum_x\chi_1(x)\overline{\chi_2(x)}$.</li>
+  <li>Когда $x$ пробегает $G$, $x+a$ тоже пробегает $G$ ровно по разу, поэтому <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-bij">$\sigma=\sum_x\chi_1(x+a)\overline{\chi_2(x+a)}$</span>.<span class="why">сдвиг — биекция группы на себя, сумма от перестановки слагаемых не меняется.</span></li>
+  <li>Мультипликативность: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-orth-mult">$\chi_1(x+a)\overline{\chi_2(x+a)}=\chi_1(a)\overline{\chi_2(a)}\cdot\chi_1(x)\overline{\chi_2(x)}$</span>, значит $\sigma=c\,\sigma$, где <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-c-ne-1">$c=\chi_1(a)\overline{\chi_2(a)}\ne1$</span>.</li>
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-1c">$(1-c)\sigma=0$ ⇒ $\sigma=0$</span>.</li>
+  <li>Двойственная формула: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-chi-ab">$\chi(a)\overline{\chi(b)}=\chi(a-b)$</span>. Для $a\ne b$ нужен характер $\psi$ с $\psi(a-b)\ne1$ (характеры различают точки; в $\mathbb Z_N$ подходит $\chi_1$). Сдвиг $\chi\mapsto\chi\psi$ в группе $\widehat G$ даёт $\sigma=\psi(a-b)\sigma$, и снова $\sigma=0$. <span class="warn" title="На слайде записано иначе">⚠</span></li>
+ </ol>
+ <div class="trap"><b>Где путаются.</b> Ортогональность — про сумму по <i>всей</i> группе. По подмножеству (например, по $A$) сумма $\sum_{x\in A}\chi(x)=\overline{\widehat A(\chi)}$ уже не обязана быть нулём, и как раз её размер изучает весь курс.</div>
+ <details><summary>Проверь себя: чему равна $\sum_{x\in\mathbb Z_6}e(2x/6)$? А $\sum_{x\in\mathbb Z_6}e(6x/6)$?</summary><div>Первая $=0$ (характер $\chi_2$ нетривиален). Вторая $=6$: $\chi_6=\chi_0$ — главный характер.</div></details>
+ <a class="back" href="#r-orth">← к конспекту</a>
+</article>
+
+<!-- ---------- Фурье ---------- -->
+<article id="w5-ft">
+ <h2>Преобразование Фурье на конечной группе</h2>
+ <div class="meta"><span>★★★</span><span>определение с лекции</span></div>
+ <div class="say" id="w5-ft-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Для функции $f$ на группе коэффициент Фурье $\widehat f(\chi)=\sum_x f(x)\overline{\chi(x)}$ — это скалярное произведение $f$ с характером. Для множества $A$ берём индикатор: $\widehat A(r)=\sum_{a\in A}e(-ra/N)$. Нулевой коэффициент равен $|A|$. Большие коэффициенты при $r\ne0$ означают, что множество неслучайно расположено вдоль волны $r$.</p>
+  <h4>За 2 минуты</h4>
+  <ol>
+   <li>Определение; запись для $\mathbb Z_N$ и для $\mathbb F_p^n$.</li>
+   <li>Простые свойства: $\widehat A(0)=|A|$, $|\widehat A(r)|\le|A|$, для вещественной $f$ $\widehat f(-r)=\overline{\widehat f(r)}$.</li>
+   <li>Примеры: вся группа — пик только в нуле; подгруппа — пик на аннуляторе; случайное множество — все остальные коэффициенты порядка $\sqrt N$.</li>
+   <li>Дальше: Парсеваль, свёртка, подсчёт решений уравнений.</li>
+  </ol>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Когда $|\widehat A(r)|=|A|$ при $r\ne0$?</summary><div>Когда все числа $e(-ra/N)$, $a\in A$, равны, то есть $A$ лежит в одном смежном классе ядра характера $\chi_r$. В $\mathbb F_3^n$ — когда $A$ лежит в одной гиперплоскости $\{\langle x,r\rangle=j\}$.</div></details>
+  <details><summary>Почему у случайного множества коэффициенты маленькие?</summary><div>При $r\ne0$ $\widehat A(r)$ — сумма $N$ случайных величин $A(x)e(-rx/N)$ со средним $\delta\sum_x e(-rx/N)=0$. Такая сумма имеет порядок $\sqrt N$ (с логарифмом, если брать максимум по всем $r$), что намного меньше $N$.</div></details>
+ </div>
+ <p class="pre">Нужно знать заранее: <a href="#w5-char">характеры</a>, <a href="#w5-orth">ортогональность</a>.</p>
+ <div class="stmt">$\widehat f(\chi)=\sum_{x\in G}f(x)\overline{\chi(x)}$. В $\mathbb Z_N$: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-ft-def">$\widehat f(r)=\sum_x f(x)e(-rx/N)$</span>; в $\mathbb F_p^n$: $\widehat f(r)=\sum_x f(x)e(-\langle r,x\rangle/p)$. Для $A\subseteq G$ пишем $\widehat A=\widehat{1_A}$; тогда $\widehat A(0)=|A|$ и $|\widehat A(r)|\le|A|$.</div>
+ <h3 id="w5-ft-ex">Примеры</h3>
+ <div class="ex"><b>$A=\{0,1\}\subset\mathbb Z_4$.</b> <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-ft-Z4">$\widehat A(r)=1+(-i)^r$</span>: $\widehat A=(2,\ 1-i,\ 0,\ 1+i)$. Видно <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-ft-real">$\widehat A(3)=\overline{\widehat A(1)}$</span> (вещественная функция).</div>
+ <div class="ex"><b>Вся группа.</b> $\widehat G(r)=N$ при $r=0$ и $0$ иначе (ортогональность).</div>
+ <div class="ex"><b>Чётные в $\mathbb Z_N$, $N$ чётно.</b> $\widehat A(r)=N/2$ при $r\in\{0,N/2\}$ и $0$ иначе: периодическое множество «видно» только двум частотам.</div>
+ <div class="ex"><b>Случайное множество.</b> Случайное $A\subset\mathbb Z_{101}$, $|A|=28$: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-ft-random">$\max_{r\ne0}|\widehat A(r)|\approx9{,}6\approx0{,}1N$</span>, тогда как $\widehat A(0)=28$.</div>
+ <div class="ex"><b>Гиперплоскость в $\mathbb F_3^n$.</b> $H=\{\langle x,r\rangle=0\}$: $\widehat H(s)=|H|=N/3$ при $s\in\{0,r,2r\}$ и $0$ иначе (см. <a href="#w5-subsp">подпространства</a>).</div>
+ <h3 id="w5-ft-pr">Почему верны свойства</h3>
+ <ol class="steps">
+  <li>$\widehat A(0)=\sum_x A(x)\cdot1=|A|$.</li>
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-tri">$|\widehat A(r)|\le\sum_x A(x)|e(-rx/N)|=|A|$</span> — неравенство треугольника.</li>
+  <li>Для вещественной $f$: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-ft-real">$\widehat f(-r)=\sum f(x)e(rx/N)=\overline{\sum f(x)e(-rx/N)}=\overline{\widehat f(r)}$</span>. Поэтому $|\widehat A(-r)|=|\widehat A(r)|$.</li>
+  <li>Линейность: $\widehat{f+g}=\widehat f+\widehat g$, $\widehat{cf}=c\widehat f$. Отсюда для балансовой функции $f_A=A-\delta$: $\widehat{f_A}(0)=0$ и $\widehat{f_A}(r)=\widehat A(r)$ при $r\ne0$.</li>
+ </ol>
+ <div class="trap"><b>Где путаются.</b> Знак в экспоненте. В курсе $\widehat f(r)=\sum f(x)e(-rx/N)$ (с минусом), а в формуле обращения стоит $e(+rx/N)$. Перепутать знак не страшно ($|\widehat A(r)|=|\widehat A(-r)|$), но в формуле числа решений $x+y=2z$ знак у $\widehat C(-2r)$ важен.</div>
+ <a class="back" href="#r-ft">← к конспекту</a>
+</article>
+
+<!-- ---------- Парсеваль ---------- -->
+<article id="w5-pars">
+ <h2>Парсеваль, Планшерель, формула обращения</h2>
+ <div class="meta"><span>★★★</span><span>Планшерель доказывался на лекции; обращение — задача 5.3</span></div>
+ <div class="say" id="w5-pars-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Три базовые формулы: скалярное произведение функций равно $\frac1N$ скалярного произведения их Фурье (Планшерель); при $f=g$ это Парсеваль $\sum|f|^2=\frac1N\sum|\widehat f|^2$; и функция восстанавливается по коэффициентам: $f(x)=\frac1N\sum_r\widehat f(r)\chi_r(x)$. Все три доказываются одинаково: раскрыть, переставить суммы, применить ортогональность.</p>
+  <h4>За 2 минуты</h4>
+  <ol>
+   <li>Сформулировать три формулы.</li>
+   <li>Доказать Планшереля: $\frac1N\sum_r\widehat f\overline{\widehat g}=\frac1N\sum_{x,y}f(x)\overline{g(y)}\sum_r\chi_r(y)\overline{\chi_r(x)}$.</li>
+   <li>Внутренняя сумма $=N[x=y]$ (двойственная ортогональность), остаётся $\sum_x f(x)\overline{g(x)}$.</li>
+   <li>Следствие для множеств: $\sum_r|\widehat A(r)|^2=N|A|$, поэтому больших коэффициентов немного.</li>
+  </ol>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Откуда множитель $\frac1N$?</summary><div>Мы не нормировали преобразование. Каждый характер имеет «длину» $\sum_x|\chi(x)|^2=N$, а не 1, поэтому при переходе к коэффициентам появляется $N$. У Жао используются средние ($\mathbb E_x$) и множителя нет.</div></details>
+  <details><summary>Что даёт Парсеваль для индикатора множества?</summary><div>$\sum_r|\widehat A(r)|^2=N\sum_x A(x)^2=N|A|$. Отсюда число $r$ с $|\widehat A(r)|\ge\varepsilon|A|$ не больше $\frac{N|A|}{\varepsilon^2|A|^2}=\frac{N}{\varepsilon^2|A|}$ (это оценка размера спектра, неделя 7).</div></details>
+  <details><summary>Почему из обращения следует, что $\widehat f\equiv0\Rightarrow f\equiv0$?</summary><div>Формула обращения выражает $f(x)$ через коэффициенты; если все они ноль, то $f(x)=0$. То есть преобразование Фурье инъективно.</div></details>
+ </div>
+ <p class="pre">Нужно знать заранее: <a href="#w5-orth">ортогональность (обе версии)</a>, <a href="#w5-ft">определение Фурье</a>.</p>
+ <div class="stmt">
+  <b>Планшерель:</b> $\displaystyle\sum_x f(x)\overline{g(x)}=\frac1N\sum_r\widehat f(r)\overline{\widehat g(r)}$.<br>
+  <b>Парсеваль:</b> $\displaystyle\sum_x|f(x)|^2=\frac1N\sum_r|\widehat f(r)|^2$.<br>
+  <b>Обращение:</b> $\displaystyle f(x)=\frac1N\sum_r\widehat f(r)\chi_r(x)$.
+ </div>
+ <h3 id="w5-pars-ex">Примеры</h3>
+ <div class="ex"><b>Парсеваль для $A=\{0,1\}\subset\mathbb Z_4$:</b> слева $|A|=2$; справа $\frac14(|2|^2+|1-i|^2+0+|1+i|^2)=\frac14(4+2+0+2)=2$.</div>
+ <div class="ex"><b>Обращение, та же $A$:</b> $A(0)=\frac14\bigl(2+(1-i)+0+(1+i)\bigr)=1$; $\ A(2)=\frac14\bigl(2-(1-i)+0-(1+i)\bigr)=0$ (здесь <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-i-powers">$\chi_r(2)=(-1)^r$</span>).</div>
+ <div class="ex"><b>Планшерель как счётчик пересечения:</b> $|A\cap B|=\sum_x A(x)B(x)=\frac1N\sum_r\widehat A(r)\overline{\widehat B(r)}$. Отсюда выводится, что равномерное множество честно пересекается с прогрессиями (<a href="#w5-unifap">см. ниже</a>).</div>
+ <h3 id="w5-pars-pr">Подробное доказательство</h3>
+ <p><b>Идея в одной фразе:</b> подставить определения, переставить суммы, и двойственная ортогональность оставит только диагональ $x=y$.</p>
+ <ol class="steps">
+  <li>По определению $\widehat f(r)=\sum_x f(x)\overline{\chi_r(x)}$, $\ \overline{\widehat g(r)}=\sum_y\overline{g(y)}\chi_r(y)$.</li>
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-pars-expand">$\frac1N\sum_r\widehat f(r)\overline{\widehat g(r)}=\frac1N\sum_{x,y}f(x)\overline{g(y)}\sum_r\chi_r(y)\overline{\chi_r(x)}$</span>.<span class="why">все суммы конечны, их можно переставлять.</span></li>
+  <li>По двойственной ортогональности <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-dual">$\sum_r\chi_r(y)\overline{\chi_r(x)}=N[x=y]$</span>.</li>
+  <li>Остаётся <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-pars-diag">$\frac1N\cdot N\sum_x f(x)\overline{g(x)}$</span> — левая часть. Планшерель доказан.</li>
+  <li>Парсеваль: подставить $g=f$, тогда <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-conj">$f\bar f=|f|^2$</span>.</li>
+  <li>Обращение: $\frac1N\sum_r\widehat f(r)\chi_r(x)=\frac1N\sum_y f(y)\sum_r\chi_r(x)\overline{\chi_r(y)}=f(x)$ — тот же приём (подробно в <a href="#w5-z3">задаче 5.3</a>).</li>
+ </ol>
+ <details><summary>Проверь себя: для $A\subseteq\mathbb Z_N$ с $|A|=\delta N$ найдите $\frac1N\sum_{r\ne0}|\widehat A(r)|^2$.</summary><div>По Парсевалю $\frac1N\sum_r|\widehat A(r)|^2=|A|$; вычитаем вклад $r=0$, равный $\frac{|A|^2}{N}=\delta|A|$. Ответ: $|A|(1-\delta)$.</div></details>
+ <a class="back" href="#r-pars">← к конспекту</a>
+</article>
+
+<!-- ---------- Свёртка ---------- -->
+<article id="w5-conv">
+ <h2>Свёртка и её преобразование Фурье</h2>
+ <div class="meta"><span>★★★</span><span>доказывалось на лекции</span></div>
+ <div class="say" id="w5-conv-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Свёртка $(f*g)(x)=\sum_y f(y)g(x-y)$. Для индикаторов множеств это число представлений $x=a+b$, $a\in A$, $b\in B$; оно положительно ровно на $A+B$. Ключевое свойство: $\widehat{f*g}=\widehat f\cdot\widehat g$ — сложение множеств в «пространстве частот» становится умножением.</p>
+  <h4>За 2 минуты</h4>
+  <ol>
+   <li>Определение, $r_{A+B}=A*B$, носитель — $A+B$, $\sum_x(A*B)(x)=|A||B|$.</li>
+   <li>Доказательство $\widehat{f*g}=\widehat f\widehat g$: замена $x=y+z$.</li>
+   <li>Следствия: $\sum_x|f*g|^2=\frac1N\sum_r|\widehat f|^2|\widehat g|^2$; для разностей $A\circ B=A*(-B)$, $\widehat{A\circ B}=\widehat A\,\overline{\widehat B}$.</li>
+  </ol>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Почему $\sum_x(A*B)(x)=|A||B|$?</summary><div>Каждая пара $(a,b)\in A\times B$ учтена ровно один раз — в слагаемом $x=a+b$.</div></details>
+  <details><summary>Чему равно $\widehat{fg}$ (Фурье произведения)?</summary><div>$\widehat{fg}=\frac1N\,\widehat f*\widehat g$ — «двойственная» формула, доказывается так же (см. задачу 5.6).</div></details>
+ </div>
+ <p class="pre">Нужно знать заранее: <a href="#w5-ft">Фурье</a>, суммы множеств $A+B$.</p>
+ <div class="stmt"><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-conv-def">$(f*g)(x)=\sum_{y\in G}f(y)g(x-y)$</span>, $\quad\widehat{f*g}=\widehat f\,\widehat g$, $\quad\widehat{fg}=\frac1N\widehat f*\widehat g$. Для множеств $(A*B)(x)=\#\{(a,b)\in A\times B:a+b=x\}$, и $(A*B)(x)>0\iff x\in A+B$.</div>
+ <h3 id="w5-conv-ex">Примеры</h3>
+ <div class="ex"><b>$A=B=\{0,1,2\}\subset\mathbb Z$:</b> $(A*A)(0..4)=1,2,3,2,1$ («треугольник»); сумма $9=|A|^2$.</div>
+ <div class="ex"><b>$A=\{0,1\}$, $B=\{0,2\}$:</b> $A+B=\{0,1,2,3\}$, каждое число представляется один раз: $(A*B)\equiv1$ на $A+B$.</div>
+ <div class="ex"><b>Фурье в $\mathbb Z_4$, $A=\{0,1\}$:</b> $\widehat{A*A}=\widehat A^2=(4,\ -2i,\ 0,\ 2i)$. Проверка: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-conv-Z4">$A*A$ в $\mathbb Z_4$ равно $(1,2,1,0)$</span>, и $\sum_x (A*A)(x)=4=\widehat{A*A}(0)$.</div>
+ <h3 id="w5-conv-pr">Подробное доказательство $\widehat{f*g}=\widehat f\widehat g$</h3>
+ <ol class="steps">
+  <li>$\widehat{f*g}(r)=\sum_x\sum_y f(y)g(x-y)\overline{\chi_r(x)}$.</li>
+  <li>Обозначим <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-conv-sub">$z=x-y$</span>. При фиксированном $y$ пара $(y,z)$ пробегает $G\times G$ вместе с $(y,x)$.<span class="why">$x\mapsto x-y$ — биекция.</span></li>
+  <li>$\overline{\chi_r(y+z)}=\overline{\chi_r(y)}\,\overline{\chi_r(z)}$ (мультипликативность).</li>
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-factor">Сумма распадается</span>: $\sum_y f(y)\overline{\chi_r(y)}\cdot\sum_z g(z)\overline{\chi_r(z)}=\widehat f(r)\widehat g(r)$.</li>
+  <li>Следствие: по Парсевалю для $f*g$ получаем $\sum_x|(f*g)(x)|^2=\frac1N\sum_r|\widehat f(r)|^2|\widehat g(r)|^2$.</li>
+ </ol>
+ <a class="back" href="#r-conv">← к конспекту</a>
+</article>
+
+<!-- ---------- Энергия ---------- -->
+<article id="w5-energy">
+ <h2>Аддитивная энергия через Фурье</h2>
+ <div class="meta"><span>★★★</span><span>доказывалось на лекции; задача 5.5</span></div>
+ <div class="say" id="w5-energy-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Аддитивная энергия — число четвёрок $a_1+a_2=a_3+a_4$ из $A$. Это сумма квадратов числа представлений $\sum_x(A*A)(x)^2$, а по Парсевалю — четвёртый момент Фурье: $\frac1N\sum_r|\widehat A(r)|^4$. У прогрессий энергия максимальна по порядку ($\sim|A|^3$), у «Сидоновых» множеств минимальна ($\sim|A|^2$).</p>
+  <h4>За 2 минуты</h4>
+  <ol>
+   <li>Определение; почему $E=\sum r(x)^2$: для каждой суммы $x$ пары $(a_1,a_2)$ и $(a_3,a_4)$ выбираются независимо.</li>
+   <li>Парсеваль для $r=A*A$ и $\widehat r=\widehat A^2$.</li>
+   <li>Оценки: $|A|^2\le E\le|A|^3$; $E\ge|A|^4/N$ (слагаемое $r=0$); <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-E-CS">$E\ge|A|^4/|A+A|$</span> (Коши–Буняковский).</li>
+  </ol>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Почему $E(A)\ge|A|^4/|A+A|$ и что это значит?</summary><div>$\sum_x r(x)=|A|^2$, а $r$ сосредоточена на $A+A$. По Коши–Буняковскому $|A|^4=(\sum r)^2\le|A+A|\sum r^2$. Смысл: малая сумма ⇒ большая энергия (неделя 4).</div></details>
+  <details><summary>Почему $E(A)\le|A|^3$?</summary><div>Выбрав $a_1,a_2,a_3$ произвольно, $a_4=a_1+a_2-a_3$ определён однозначно (и может не лежать в $A$).</div></details>
+  <details><summary>Почему энергию можно считать и через разности?</summary><div>$a_1+a_2=a_3+a_4\iff a_1-a_3=a_4-a_2$, поэтому $E(A)=\sum_x(A\circ A)(x)^2$.</div></details>
+ </div>
+ <p class="pre">Нужно знать заранее: <a href="#w5-conv">свёртка</a>, <a href="#w5-pars">Парсеваль</a>.</p>
+ <div class="stmt">$E(A)=\#\{(a_1,a_2,a_3,a_4)\in A^4:a_1+a_2=a_3+a_4\}=\sum_x(A*A)(x)^2=\frac1N\sum_r|\widehat A(r)|^4$. <span class="warn" title="На слайде записано иначе">⚠</span></div>
+ <h3 id="w5-energy-ex">Примеры</h3>
+ <div class="ex"><b>Прогрессия $\{0,1,2\}$:</b> $r=1,2,3,2,1$, $E=1+4+9+4+1=19$. Для прогрессии длины $k$: $E=\frac{2k^3+k}{3}$ (проверено для $k=2,\dots,6$: $6,19,44,85,146$).</div>
+ <div class="ex"><b>Сидоново множество $\{0,1,3\}$</b> (все попарные суммы различны): $E=15=2k^2-k$ — только тривиальные четвёрки.</div>
+ <div class="ex"><b>Проверка формулы в $\mathbb Z_7$:</b> для $A=\{0,1,3\}$ и счёт четвёрок, и $\frac17\sum_r|\widehat A(r)|^4$ дают 15.</div>
+ <h3 id="w5-energy-pr">Подробное доказательство</h3>
+ <p>Полностью разобрано в <a href="#w5-z5">задаче 5.5</a>. Схема:</p>
+ <ol class="steps">
+  <li>$r(x)=(A*A)(x)$ — число пар с суммой $x$. Четвёрки с суммой $x$: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-E-r2">$r(x)\cdot r(x)$</span>. Итого $E=\sum_x r(x)^2$.</li>
+  <li>Парсеваль: $\sum_x r(x)^2=\frac1N\sum_\chi|\widehat r(\chi)|^2$.</li>
+  <li>$\widehat r=\widehat A^2$ ⇒ <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-abs-pow">$|\widehat r|^2=|\widehat A|^4$</span>.</li>
+  <li>Оставив только $r=0$: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-drop">$E\ge\frac1N|A|^4$</span>.</li>
+ </ol>
+ <a class="back" href="#r-energy">← к конспекту</a>
+</article>
+
+<!-- ---------- Число решений ---------- -->
+<article id="w5-count">
+ <h2>Число решений линейного уравнения через Фурье</h2>
+ <div class="meta"><span>★★★</span><span>доказывалось на лекции</span></div>
+ <div class="say" id="w5-count-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Число решений $a_1+\dots+a_k=0$ с $a_j\in A_j$ равно $\frac1N\sum_r\widehat{A_1}(r)\cdots\widehat{A_k}(r)$. Главный приём — записать индикатор нуля через характеры: $[s=0]=\frac1N\sum_r e(rs/N)$. Слагаемое $r=0$ — это $|A_1|\cdots|A_k|/N$, столько решений было бы у случайных множеств; остальное — ошибка.</p>
+  <h4>За 2 минуты</h4>
+  <ol>
+   <li>Формула и её частный случай для $x+y=2z$: $\frac1N\sum_r\widehat A(r)\widehat B(r)\widehat C(-2r)$.</li>
+   <li>Вывод через индикатор нуля (или через свёртку, как на слайде).</li>
+   <li>Главный член и ошибка — основа леммы о подсчёте.</li>
+  </ol>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Откуда в формуле для $x+y=2z$ берётся $\widehat C(-2r)$?</summary><div>Решения $x+y-2z=0$. В разложении множитель для $z$ равен $\sum_z C(z)e(-r(-2z)/N)=\sum_z C(z)e(-(-2r)z/N)=\widehat C(-2r)$.</div></details>
+  <details><summary>Что означает слагаемое $r=0$?</summary><div>$\frac1N|A_1|\cdots|A_k|$ — ожидаемое число решений, если бы $a_j$ были независимыми случайными: вероятность, что сумма равна нулю, — $1/N$.</div></details>
+ </div>
+ <p class="pre">Нужно знать заранее: <a href="#w5-orth">ортогональность</a>, <a href="#w5-conv">свёртка</a>.</p>
+ <div class="stmt">$\#\{(a_1,\dots,a_k):a_j\in A_j,\ a_1+\dots+a_k=0\}=\dfrac1N\sum_r\widehat{A_1}(r)\cdots\widehat{A_k}(r)$. Для $x+y=2z$, $x\in A$, $y\in B$, $z\in C$: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-C-2r">$\dfrac1N\sum_r\widehat A(r)\widehat B(r)\widehat C(-2r)$</span>.</div>
+ <h3 id="w5-count-ex">Примеры</h3>
+ <div class="ex"><b>$\mathbb Z_5$, $A=B=C=\{0,1\}$, $x+y=2z$:</b> решения $(0,0,0)$ и $(1,1,1)$ — их 2. Формула даёт ровно 2 (проверено вычислением).</div>
+ <div class="ex"><b>Всё пространство:</b> $A_j=\mathbb Z_N$. Только $r=0$ даёт вклад: $N^k/N=N^{k-1}$ — верно, последняя переменная определяется остальными.</div>
+ <div class="ex"><b>Энергия как частный случай:</b> $a_1+a_2-a_3-a_4=0$ с $A_1=A_2=A$, $A_3=A_4=-A$; $\widehat{-A}=\overline{\widehat A}$, получаем $\frac1N\sum|\widehat A|^4$.</div>
+ <h3 id="w5-count-pr">Подробное доказательство</h3>
+ <p><b>Идея в одной фразе:</b> условие «сумма равна нулю» записывается как среднее характеров.</p>
+ <ol class="steps">
+  <li>По двойственной ортогональности <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-ind-zero">$[s=0]=\frac1N\sum_r e(-rs/N)$</span>.</li>
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-count-expand">Число решений</span> $=\sum_{a_1,\dots,a_k}\prod_jA_j(a_j)\cdot[a_1+\dots+a_k=0]=\frac1N\sum_r\sum_{a_1,\dots,a_k}\prod_j A_j(a_j)e(-ra_j/N)$.</li>
+  <li>Сумма по набору <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-factor">распадается в произведение</span>: $\prod_j\sum_{a_j}A_j(a_j)e(-ra_j/N)=\prod_j\widehat{A_j}(r)$.</li>
+  <li>Вариант со слайда: число решений $=\sum_x(A_1*\dots*A_{k-1})(x)A_k(-x)$, затем Планшерель и $\widehat{f*g}=\widehat f\widehat g$.</li>
+ </ol>
+ <a class="back" href="#r-count">← к конспекту</a>
+</article>
+
+<!-- ---------- Фурье прогрессии ---------- -->
+<article id="w5-ap">
+ <h2>Преобразование Фурье арифметической прогрессии</h2>
+ <div class="meta"><span>★★</span><span>доказывалось на лекции</span></div>
+ <div class="say" id="w5-ap-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Для прогрессии $P$ длины $n$ с шагом $d$ коэффициент Фурье — сумма геометрической прогрессии, поэтому $|\widehat P(r)|\le\frac{1}{2\|dr/N\|}$. Если шаг взаимно прост с $N$, то сумма модулей всех коэффициентов, делённая на $N$, — порядка $\log N$. Это нужно, чтобы показать: равномерное множество честно пересекается с длинными прогрессиями.</p>
+  <h4>За 2 минуты</h4>
+  <ol>
+   <li>$\widehat P(r)=e(-ar/N)\sum_{k&lt;n}e(-kdr/N)$ — геометрическая прогрессия.</li>
+   <li>$|\text{числитель}|\le2$, $|1-e(\theta)|=2|\sin\pi\theta|\ge4\|\theta\|$.</li>
+   <li>Суммирование: при $(d,N)=1$ $dr$ пробегает все вычеты, получаем гармонический ряд.</li>
+  </ol>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Почему $|\sin\pi t|\ge2t$ при $0\le t\le\frac12$?</summary><div>Синус вогнут на $[0,\pi/2]$, поэтому его график лежит выше хорды, соединяющей $(0,0)$ и $(1/2,1)$; эта хорда — прямая $2t$.</div></details>
+ </div>
+ <div class="stmt">$P=\{a,a+d,\dots,a+(n-1)d\}\subseteq\mathbb Z_N$. Тогда $\widehat P(0)=n$ и $|\widehat P(r)|\le\min\Bigl(n,\ \dfrac{1}{2\|dr/N\|}\Bigr)$. Если $(d,N)=1$, то $\dfrac1N\sum_r|\widehat P(r)|\ll\log N$. <span class="warn" title="На слайде записано иначе">⚠</span></div>
+ <h3 id="w5-ap-ex">Примеры</h3>
+ <div class="ex"><b>$N=101$, $P=\{0,\dots,9\}$:</b> оценка $\min(10,\ 1/(2\|r/101\|))$ выполняется при всех $r$; $\frac1N\sum_r|\widehat P(r)|\approx1{,}92$ при $\ln101\approx4{,}6$.</div>
+ <div class="ex"><b>Почему не $|P|$ в оценке суммы.</b> Вклад малых $r$ ($\|r/N\|&lt;1/n$): около $N/n$ слагаемых по $n$, итого $\approx N$. Остальные дают $\approx\frac N2\ln n$. Поэтому $\sum_r|\widehat P(r)|\approx N\log|P|$, а не $|P|\log N$.</div>
+ <h3 id="w5-ap-pr">Подробное доказательство</h3>
+ <ol class="steps">
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-geom">$\widehat P(r)=\sum_{k=0}^{n-1}e(-(a+kd)r/N)=e(-ar/N)\dfrac{1-e(-ndr/N)}{1-e(-dr/N)}$</span> при $dr\not\equiv0$.</li>
+  <li>Числитель по модулю $\le2$; знаменатель <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-sin">$|1-e(\theta)|=2|\sin\pi\theta|\ge2\cdot2\|\theta\|$</span>.<span class="why">$|\sin\pi\theta|=\sin(\pi\|\theta\|)\ge2\|\theta\|$ по вогнутости синуса.</span></li>
+  <li>Итого <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-norm">$|\widehat P(r)|\le\frac{2}{4\|dr/N\|}=\frac{1}{2\|dr/N\|}$</span>; также $|\widehat P(r)|\le n$ тривиально.</li>
+  <li>Если $(d,N)=1$, то $s=dr$ пробегает все вычеты: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-harm">$\sum_{r\ne0}\frac{1}{2\|s/N\|}\le2\sum_{m=1}^{N/2}\frac{N}{2m}\ll N\log N$</span>.</li>
+ </ol>
+ <a class="back" href="#r-ap">← к конспекту</a>
+</article>
+
+<!-- ---------- Равномерность ---------- -->
+<article id="w5-unif">
+ <h2>α-равномерные функции и множества</h2>
+ <div class="meta"><span>★★★</span><span>определение с лекции</span></div>
+ <div class="say" id="w5-unif-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Функция α-равномерна, если все её коэффициенты Фурье не больше $\alpha N$. Множество плотности $\delta$ α-равномерно, если такова балансовая функция $A-\delta$; это то же самое, что $|\widehat A(r)|\le\alpha N$ при всех $r\ne0$. Это количественная мера «случайности»: случайные множества равномерны с очень маленьким $\alpha$.</p>
+  <h4>За 2 минуты</h4>
+  <ol>
+   <li>Определения; зачем вычитать $\delta$ — убрать пик $\widehat A(0)=|A|$.</li>
+   <li>Примеры: случайное — равномерно; интервал и гиперплоскость — сильно неравномерны.</li>
+   <li>Роль в доказательстве Рота: дихотомия «равномерно ⇒ много прогрессий; неравномерно ⇒ прирост плотности».</li>
+  </ol>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Зачем нужна балансовая функция $A-\delta$?</summary><div>$\widehat A(0)=|A|=\delta N$ всегда большой и не несёт информации о структуре. У $f_A=A-\delta$ имеем $\widehat{f_A}(0)=|A|-\delta N=0$, а при $r\ne0$ $\widehat{f_A}(r)=\widehat A(r)$, так как $\widehat{\delta}(r)=\delta\sum_x\overline{\chi_r(x)}=0$.</div></details>
+  <details><summary>Гарантирует ли Фурье-равномерность много прогрессий длины 4?</summary><div>Нет. Фурье-равномерность управляет только «линейными» конфигурациями сложности 1, как $x+y=2z$. Для прогрессий длины 4 нужны нормы Гауэрса $U^3$; на лекциях это упоминается в связи с Гауэрсом.</div></details>
+ </div>
+ <div class="stmt">$f:G\to\mathbb C$ <b>α-равномерна</b>, если $\max_r|\widehat f(r)|\le\alpha N$. Множество $A$, $|A|=\delta N$, <b>α-равномерно</b>, если α-равномерна <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-balance">$f_A(x)=A(x)-\delta$</span>, т.е. $|\widehat A(r)|\le\alpha N$ для всех $r\ne0$.</div>
+ <h3 id="w5-unif-ex">Примеры</h3>
+ <div class="ex"><b>Случайное:</b> $A\subset\mathbb Z_{101}$, $|A|=28$ ($\delta\approx0{,}28$): $\max_{r\ne0}|\widehat A(r)|\approx0{,}095N$ — равномерно с $\alpha\approx0{,}1$; при росте $N$ $\alpha\to0$ как $\sqrt{\log N/N}$.</div>
+ <div class="ex"><b>Интервал (половина $\mathbb Z_N$):</b> <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-interval">$|\widehat A(1)|=\frac{1}{\sin(\pi/N)}\approx\frac N\pi\approx0{,}32N$</span> — очень неравномерно.</div>
+ <div class="ex"><b>Гиперплоскость в $\mathbb F_3^n$:</b> $|\widehat H(r)|=|H|=N/3$ — максимальная неравномерность для плотности $1/3$.</div>
+ <h3 id="w5-unif-pr">Почему эквивалентны две формы определения</h3>
+ <ol class="steps">
+  <li>$\widehat{f_A}=\widehat A-\delta\widehat{1_G}$ по линейности.</li>
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-roots">$\widehat{1_G}(r)=N[r=0]$</span> (ортогональность).</li>
+  <li>Значит $\widehat{f_A}(0)=0$, а $\widehat{f_A}(r)=\widehat A(r)$ при $r\ne0$.</li>
+ </ol>
+ <a class="back" href="#r-unif">← к конспекту</a>
+</article>
+
+<!-- ---------- Равномерность в прогрессиях ---------- -->
+<article id="w5-unifap">
+ <h2>Равномерное множество в арифметических прогрессиях</h2>
+ <div class="meta"><span>★★</span><span>доказывалось на лекции</span></div>
+ <div class="say" id="w5-unifap-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Если $A$ α-равномерно, то в любой прогрессии $P$ (шаг взаимно прост с $N$) лежит примерно $\delta|P|$ элементов $A$, с ошибкой $O(\alpha N\log N)$. Доказательство — одна строка: Планшерель для $|A\cap P|$, слагаемое $r=0$ — главный член, остальное оценивается через $\max|\widehat A|$ и сумму $|\widehat P|$.</p>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Почему ошибка не может быть $O(\alpha|P|\log N)$?</summary><div>Короткая прогрессия может вообще не пересекаться с равномерным множеством (например, два соседних числа не из $A$). Оценка, пропорциональная $|P|$, запрещала бы это. Ошибка $\alpha N\log N$ означает: результат содержателен лишь для длинных прогрессий, $|P|\gg\alpha N\log N/\delta$.</div></details>
+ </div>
+ <div class="stmt">$A\subseteq\mathbb Z_N$ α-равномерно, $|A|=\delta N$, $P$ — прогрессия с шагом, взаимно простым с $N$. Тогда $|A\cap P|=\delta|P|+O(\alpha N\log N)$. <span class="warn" title="На слайде записано иначе">⚠</span></div>
+ <h3 id="w5-unifap-ex">Примеры</h3>
+ <div class="ex"><b>Масштаб ошибки:</b> $N=10^6$, $\delta=0{,}3$, $\alpha=10^{-3}$: $\alpha N\ln N\approx1{,}4\cdot10^4$. Главный член $0{,}3|P|$ больше ошибки при $|P|>4{,}6\cdot10^4$.</div>
+ <div class="ex"><b>Неравномерный контрпример:</b> $A$ — первая треть $\mathbb Z_N$, $P$ — вторая треть: $|A\cap P|=0$ вместо $|P|/3$. Это не противоречит теореме: интервал неравномерен ($|\widehat A(1)|\approx\frac{\sqrt3}{2\pi}N$).</div>
+ <h3 id="w5-unifap-pr">Подробное доказательство</h3>
+ <ol class="steps">
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-planch-AP">$|A\cap P|=\sum_xA(x)P(x)=\frac1N\sum_r\widehat A(r)\overline{\widehat P(r)}$</span> (Планшерель; $P$ вещественна).</li>
+  <li>Слагаемое $r=0$: $\frac{|A||P|}{N}=\delta|P|$.</li>
+  <li>Остаток: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-max-out">$\bigl|\frac1N\sum_{r\ne0}\widehat A(r)\overline{\widehat P(r)}\bigr|\le\frac1N\cdot\alpha N\sum_r|\widehat P(r)|$</span>.<span class="why">при $r\ne0$ $|\widehat A(r)|\le\alpha N$ по определению равномерности.</span></li>
+  <li>По <a href="#w5-ap">оценке для прогрессии</a> $\sum_r|\widehat P(r)|\ll N\log N$. Итого ошибка $\ll\alpha N\log N$.</li>
+ </ol>
+ <a class="back" href="#r-unifap">← к конспекту</a>
+</article>
+
+<!-- ---------- Подпространства ---------- -->
+<article id="w5-subsp">
+ <h2>Преобразование Фурье подпространства в $\mathbb F_p^n$</h2>
+ <div class="meta"><span>★★</span><span>доказывалось на лекции</span></div>
+ <div class="say" id="w5-subsp-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Для подпространства $H$ коэффициент $\widehat H(r)$ равен $|H|$, если $r$ ортогонален всему $H$, и нулю иначе: $\widehat H=|H|\cdot1_{H^\perp}$. Подпространства — самые структурные множества, и это аналог того, что в $\mathbb Z_N$ будут делать множества Бора (неделя 7).</p>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Чему равен $H^\perp$ для гиперплоскости $\{\langle x,r\rangle=0\}$ в $\mathbb F_3^n$?</summary><div>$H^\perp=\{0,r,2r\}$ — прямая, порождённая $r$. Поэтому у гиперплоскости ровно 3 ненулевых коэффициента.</div></details>
+  <details><summary>Что меняется для сдвига $H+x$?</summary><div>$\widehat{H+x}(r)=e(-\langle r,x\rangle/p)\widehat H(r)$: модуль тот же, меняется только фаза.</div></details>
+ </div>
+ <div class="stmt">$H\le\mathbb F_p^n$ — подпространство, <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-perp">$H^\perp=\{r:\langle r,h\rangle=0\ \forall h\in H\}$</span>. Тогда $\widehat H(r)=|H|$ при $r\in H^\perp$ и $\widehat H(r)=0$ иначе. Если $H$ задано условиями $\langle x,v_j\rangle=0$, $j\le k$, то $H^\perp=\mathrm{Span}(v_1,\dots,v_k)$.</div>
+ <h3 id="w5-subsp-ex">Примеры</h3>
+ <div class="ex"><b>$\mathbb F_3^2$, $H=\{(0,t)\}$:</b> $H^\perp=\{(s,0)\}$; $\widehat H(s,0)=\sum_t e(0)=3$, а при $r_2\ne0$ <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-roots">$\widehat H(r)=\sum_t\omega^{-r_2t}=0$</span>.</div>
+ <div class="ex"><b>Проверка Парсевалем:</b> $\sum_r|\widehat H(r)|^2=|H^\perp|\cdot|H|^2=\frac{N}{|H|}|H|^2=N|H|$ — как и должно быть.</div>
+ <h3 id="w5-subsp-pr">Подробное доказательство</h3>
+ <ol class="steps">
+  <li>Если $r\in H^\perp$, то $e(-\langle r,x\rangle/p)=1$ для всех $x\in H$, сумма равна $|H|$.</li>
+  <li>Если $r\notin H^\perp$, то $\psi(x)=e(-\langle r,x\rangle/p)$ — <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-char-on-H">нетривиальный характер группы $H$</span> (есть $h\in H$ с $\psi(h)\ne1$).</li>
+  <li>По ортогональности на группе $H$: $\sum_{x\in H}\psi(x)=0$.</li>
+  <li>На слайде иначе: из шага 1 и Парсеваля $\sum_r|\widehat H(r)|^2=N|H|$, а вклад $H^\perp$ уже равен $N|H|$, значит вне $H^\perp$ всё ноль.</li>
+ </ol>
+ <a class="back" href="#r-subsp">← к конспекту</a>
+</article>
+
+<!-- ---------- Лемма о подсчёте ---------- -->
+<article id="w5-cnt">
+ <h2>Лемма о подсчёте: равномерное множество содержит прогрессии</h2>
+ <div class="meta"><span>★★★</span><span>доказывалось на лекции</span></div>
+ <div class="say" id="w5-cnt-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Если $A$ достаточно равномерно, то число решений $x+y=2z$ ($x\in A,y\in B,z\in C$) близко к $\delta\beta\gamma N^2$ — как у случайных множеств. Формально: при $\alpha=\delta\sqrt{\beta\gamma}/2$ решений хотя бы $\frac12\delta\beta\gamma N^2$, а это больше числа тривиальных решений, если $N>2/(\beta\gamma)$.</p>
+  <h4>За 2 минуты</h4>
+  <ol>
+   <li>Число решений $\sigma=\frac1N\sum_r\widehat A(r)\widehat B(r)\widehat C(-2r)$.</li>
+   <li>$r=0$: $\frac1N\cdot\delta N\cdot\beta N\cdot\gamma N=\delta\beta\gamma N^2$.</li>
+   <li>Ошибка: $\le\frac1N\max_{r\ne0}|\widehat A(r)|\sum_r|\widehat B(r)||\widehat C(-2r)|$; Коши–Буняковский и Парсеваль дают $\le\alpha\sqrt{\beta\gamma}N^2$.</li>
+   <li>При выбранном $\alpha$ ошибка $\le\frac12\delta\beta\gamma N^2$. Тривиальных решений ($x=y=z$) не больше $|A|=\delta N$.</li>
+  </ol>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Где используется, что в группе нет элементов порядка 2?</summary><div>Дважды. (1) $r\mapsto-2r$ — биекция, поэтому $\sum_r|\widehat C(-2r)|^2=\sum_r|\widehat C(r)|^2$ и можно применить Парсеваль. (2) Если в решении два элемента совпадают, то совпадают все: из $x=y$ следует $2x=2z$, т.е. $x=z$. Значит нетривиальные решения — с тремя различными элементами.</div></details>
+  <details><summary>Почему нельзя оценить ошибку грубо, через $(\alpha N)^3$ для каждого слагаемого?</summary><div>Слагаемых $N$, получилось бы $\frac1N\cdot N(\alpha N)^3=\alpha^3N^3$ — больше главного члена $\delta^3N^2$. Нужно использовать равномерность только у одного множителя, а два других «погасить» Парсевалем: квадраты коэффициентов в сумме дают всего $N|B|$.</div></details>
+  <details><summary>Зачем три разных множества $A,B,C$?</summary><div>В $\mathbb F_3^n$ берём $A=B=C$. Но в $\mathbb Z_N$ (неделя 6) решения по модулю $N$ — не настоящие прогрессии в $\mathbb Z$. Поэтому $B=C$ берут как часть $A$ в средней трети отрезка; тогда «перескока через модуль» нет.</div></details>
+ </div>
+ <p class="pre">Нужно знать заранее: <a href="#w5-count">число решений</a>, <a href="#w5-pars">Парсеваль</a>, <a href="#w5-unif">равномерность</a>, неравенство Коши–Буняковского.</p>
+ <div class="stmt">Пусть $|G|=N$ и в $G$ <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-order2">нет элементов порядка 2</span>. $A,B,C\subseteq G$, $|A|=\delta N$, $|B|=\beta N$, $|C|=\gamma N$. Если $A$ $\frac{\delta\sqrt{\beta\gamma}}2$-равномерно и $N>\frac{2}{\beta\gamma}$, то уравнение $x+y=2z$ имеет решение с $x\in A$, $y\in B$, $z\in C$ и попарно различными $x,y,z$. Число всех решений $\ge\frac12\delta\beta\gamma N^2$.</div>
+ <h3 id="w5-cnt-ex">Примеры</h3>
+ <div class="ex"><b>Масштаб в $\mathbb F_3^{10}$:</b> $N=59\,049$, $\delta=0{,}1$, $A=B=C$. Порог равномерности $\alpha=\delta^2/2=0{,}005$. Решений $\ge\delta^3N^2/2\approx1{,}7\cdot10^6$, тривиальных $\le|A|\approx5\,900$.</div>
+ <div class="ex"><b>Почему нужно условие $N>2/(\beta\gamma)$:</b> в маленькой группе главный член $\frac12\delta\beta\gamma N^2$ может быть меньше $\delta N$, и все найденные решения могут оказаться тривиальными.</div>
+ <h3 id="w5-cnt-pr">Подробное доказательство</h3>
+ <p><b>Идея в одной фразе:</b> главный член — как у случайного множества, а ошибку контролирует максимум $|\widehat A|$ вместе с Парсевалем для $B$ и $C$.</p>
+ <ol class="steps">
+  <li>$\sigma=\#\{x+y=2z\}=\frac1N\sum_r\widehat A(r)\widehat B(r)\widehat C(-2r)$ (<a href="#w5-count">формула числа решений</a>).</li>
+  <li>Выделяем $r=0$: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-cnt-r0">$\sigma=\delta\beta\gamma N^2+\mathcal E$</span>, где $\mathcal E=\frac1N\sum_{r\ne0}\widehat A(r)\widehat B(r)\widehat C(-2r)$.</li>
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-max-out">$|\mathcal E|\le\frac1N\max_{r\ne0}|\widehat A(r)|\sum_r|\widehat B(r)||\widehat C(-2r)|\le\alpha\sum_r|\widehat B(r)||\widehat C(-2r)|$</span>.<span class="why">равномерность: $|\widehat A(r)|\le\alpha N$ при $r\ne0$.</span></li>
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-cs">Коши–Буняковский</span>: $\sum_r|\widehat B(r)||\widehat C(-2r)|\le\bigl(\sum|\widehat B|^2\bigr)^{1/2}\bigl(\sum_r|\widehat C(-2r)|^2\bigr)^{1/2}$.</li>
+  <li>Парсеваль: $\sum|\widehat B|^2=N|B|$; так как <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-2r-bij">$r\mapsto-2r$ — биекция</span>, $\sum_r|\widehat C(-2r)|^2=N|C|$. Итого $|\mathcal E|\le\alpha N\sqrt{|B||C|}=\alpha\sqrt{\beta\gamma}N^2$.</li>
+  <li>При $\alpha=\delta\sqrt{\beta\gamma}/2$: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-cnt-alpha">$|\mathcal E|\le\frac12\delta\beta\gamma N^2$</span>, значит $\sigma\ge\frac12\delta\beta\gamma N^2$.</li>
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-trivial">Тривиальные решения $x=y=z$ лежат в $A\cap B\cap C$, их $\le\delta N$</span>. Из $N>\frac2{\beta\gamma}$: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-N-cond">$\frac12\delta\beta\gamma N^2>\delta N$</span>. Значит есть нетривиальное решение, а оно состоит из попарно различных элементов.</li>
+ </ol>
+ <div class="trap"><b>Где путаются.</b> Равномерность нужна только у одного множества ($A$). Для $B$ и $C$ используется лишь их размер — через Парсеваль.</div>
+ <a class="back" href="#r-cnt">← к конспекту</a>
+</article>
+
+<!-- ---------- Прирост плотности ---------- -->
+<article id="w5-incr">
+ <h2>Лемма о приросте плотности в $\mathbb F_3^n$</h2>
+ <div class="meta"><span>★★★</span><span>доказывалось на лекции</span></div>
+ <div class="say" id="w5-incr-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Если $A$ не α-равномерно, есть $r\ne0$ с $|\widehat{f_A}(r)|\ge\alpha N$. Характер $\chi_r$ постоянен на трёх параллельных гиперплоскостях $\{\langle x,r\rangle=j\}$, поэтому $\widehat{f_A}(r)$ — комбинация трёх «избытков» $a_j=|A\cap H_j|-\delta|H_j|$. Их сумма ноль, а модули в сумме $\ge\alpha N$, значит какой-то избыток положителен и $\ge\alpha N/6$: на этой гиперплоскости плотность $\ge\delta+\alpha/2$.</p>
+  <h4>За 2 минуты</h4>
+  <ol>
+   <li>$\widehat{f_A}(r)=a_0+\omega^{-1}a_1+\omega^{-2}a_2$.</li>
+   <li>$\sum a_j=\sum_x f_A(x)=0$; $\sum|a_j|\ge|\widehat{f_A}(r)|\ge\alpha N$.</li>
+   <li>Сложить: $\sum(|a_j|+a_j)\ge\alpha N$ ⇒ найдётся $j$ с $|a_j|+a_j\ge\alpha N/3$.</li>
+   <li>$|t|+t$ равно $2t$ при $t>0$ и $0$ иначе ⇒ $a_j\ge\alpha N/6=\frac\alpha2|H_j|$.</li>
+  </ol>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Зачем трюк с $|a_j|+a_j$? Почему не взять просто самый большой $|a_j|$?</summary><div>Большой по модулю избыток может быть отрицательным (на гиперплоскости $A$ реже среднего). Нам нужен прирост, а не убыль. Трюк использует $\sum a_j=0$: если есть большой минус, то где-то есть и плюс.</div></details>
+  <details><summary>Где используется, что поле — $\mathbb F_3$?</summary><div>Характер принимает значения $1,\omega,\omega^2$ и постоянен на смежных классах гиперплоскости $r^\perp$; классов ровно 3, каждый размера $N/3$. В $\mathbb Z_N$ такого нет: характер $e(rx/N)$ лишь <i>приблизительно</i> постоянен на коротких прогрессиях — отсюда трудности недели 6.</div></details>
+ </div>
+ <p class="pre">Нужно знать заранее: <a href="#w5-unif">равномерность</a>, <a href="#w5-subsp">гиперплоскости и их Фурье</a>.</p>
+ <div class="stmt">Пусть $A\subseteq\mathbb F_3^n$, $|A|=\delta N$, $\alpha\in(0,1]$. Если $A$ не α-равномерно, то существуют подпространство $H$ коразмерности 1 и вектор $x$ такие, что $|A\cap(H+x)|\ge(\delta+\tfrac\alpha2)|H|$.</div>
+ <h3 id="w5-incr-ex">Примеры</h3>
+ <div class="ex"><b>$A=\{0,1\}^2\subset\mathbb F_3^2$:</b> $\delta=4/9$. При $r=(1,0)$: $|\widehat A(r)|=|2+2\omega^{-1}|=2$, т.е. $A$ не α-равномерно для $\alpha=2/9$. Слои $x_1=0,1,2$ содержат $2,2,0$ точек $A$, плотности $2/3,2/3,0$. Прирост $2/3-4/9=2/9\ge\alpha/2=1/9$. ✓</div>
+ <div class="ex"><b>Избытки:</b> $a_j=|A\cap H_j|-\delta\cdot3$: $a=(2/3,\ 2/3,\ -4/3)$, сумма 0; трюк выбирает $j=0$ или $1$.</div>
+ <h3 id="w5-incr-pr">Подробное доказательство</h3>
+ <ol class="steps">
+  <li>$f=A-\delta$; по условию есть $r$ с $|\widehat f(r)|\ge\alpha N$, причём $r\ne0$ ($\widehat f(0)=0$).</li>
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-cosets">$H_j=\{x:\langle x,r\rangle=j\}$, $j=0,1,2$</span> — гиперплоскость $H_0$ и два её сдвига, $|H_j|=N/3$.</li>
+  <li>На $H_j$ характер равен $\omega^{j}$, поэтому <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-fhat-cosets">$\widehat f(r)=\sum_j\omega^{-j}a_j$</span>, где $a_j=\sum_{x\in H_j}f(x)=|A\cap H_j|-\delta|H_j|$.</li>
+  <li>$\sum_ja_j=\sum_xf(x)=|A|-\delta N=0$.</li>
+  <li>$\sum_j|a_j|\ge|\sum_j\omega^{-j}a_j|=|\widehat f(r)|\ge\alpha N$.<span class="why">неравенство треугольника, $|\omega^{-j}|=1$.</span></li>
+  <li>Складываем: $\sum_j(|a_j|+a_j)\ge\alpha N$ ⇒ <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-avg">для некоторого $j_0$</span>: $|a_{j_0}|+a_{j_0}\ge\alpha N/3$.</li>
+  <li>Так как <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-tt">$|t|+t\in\{0,2t\}$</span>, получаем $a_{j_0}>0$ и <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-N6">$a_{j_0}\ge\alpha N/6=\frac\alpha2|H|$</span>.</li>
+  <li>Значит $|A\cap H_{j_0}|\ge(\delta+\frac\alpha2)|H|$, где $H=H_0$, $H_{j_0}=H+x$ для любого $x\in H_{j_0}$.</li>
+ </ol>
+ <a class="back" href="#r-incr">← к конспекту</a>
+</article>
+
+<!-- ---------- Рот в F3^n ---------- -->
+<article id="w5-rothF3">
+ <h2>Теорема Рота в $\mathbb F_3^n$ (Мешулам)</h2>
+ <div class="meta"><span>★★★</span><span>доказывалось на лекции — главный результат недели</span></div>
+ <div class="say" id="w5-rothF3-say">
+  <h3>Как рассказать</h3>
+  <h4>За 30 секунд</h4>
+  <p>Если в $\mathbb F_3^n$ нет нетривиальных решений $x+y=2z$, то $|A|=O(3^n/n)$. Доказательство — алгоритм прироста плотности. Если $A$ равномерно, то по лемме о подсчёте в нём много прогрессий — противоречие. Значит $A$ неравномерно и на некоторой гиперплоскости имеет плотность $\ge\delta+\delta^2/4$. Переходим туда (это снова $\mathbb F_3^{n-1}$) и повторяем. Плотность не больше 1, поэтому шагов $O(1/\delta)$; пространство за шаг уменьшается в 3 раза; условие, что оно не стало слишком маленьким, даёт $\delta\ll1/n$.</p>
+  <h4>За 2 минуты</h4>
+  <ol>
+   <li>Наблюдение: в $\mathbb F_3^n$ <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-line">$x+y=2z\iff x+y+z=0$</span>, т.е. $x,y,z$ лежат на одной прямой.</li>
+   <li>Объединённая лемма: $A$ без прогрессий, $N>2\delta^{-2}$ ⇒ есть сдвиг гиперплоскости, где плотность $\ge\delta+\delta^2/4$.</li>
+   <li>Итерация: $A_{i+1}=(A_i-x_{i+1})\cap H_{i+1}$; снова без прогрессий; плотность растёт.</li>
+   <li>Подсчёт шагов: от $\delta$ до $2\delta$ — не более $4/\delta$ шагов, от $2\delta$ до $4\delta$ — не более $2/\delta$… всего $\le8/\delta$.</li>
+   <li>Размер: после $K\le8/\delta$ шагов $|H_K|\ge3^{-8/\delta}N$. Если $\delta\ge C/n$, это больше $2\delta^{-2}$ и алгоритм не может остановиться — противоречие с плотностью $\le1$.</li>
+  </ol>
+  <h4>Что может спросить преподаватель</h4>
+  <details><summary>Почему в $\mathbb F_3^n$ оценка $N/\log N$, а в $\mathbb Z$ только $N/\log\log N$?</summary><div>В $\mathbb F_3^n$ на шаге мы переходим к гиперплоскости — размер падает в 3 раза. В $\mathbb Z_N$ аналог гиперплоскости — подпрогрессия, где характер почти постоянен; её длина лишь порядка $\sqrt{N}$. После $K$ шагов размер $N^{2^{-K}}$, отсюда двойной логарифм (неделя 6).</div></details>
+  <details><summary>Где используется, что $A$ не содержит прогрессий?</summary><div>Тогда все решения $x+y=2z$ в $A$ тривиальны, их ровно $|A|=\delta N$. Лемма о подсчёте дала бы $\ge\delta^3N^2/2>\delta N$ при $N>2\delta^{-2}$. Значит $A$ не может быть $\delta^2/2$-равномерным.</div></details>
+  <details><summary>Почему после перехода на гиперплоскость можно повторять рассуждение?</summary><div>Сдвиг $H+x$ переводится в $H$ вычитанием $x$; прогрессии сдвигом сохраняются, поэтому $A_{i+1}\subseteq H_{i+1}\cong\mathbb F_3^{n-i-1}$ — снова множество без прогрессий в пространстве того же вида.</div></details>
+  <details><summary>Что известно сейчас лучше?</summary><div>Бэйтман–Кац: $O(3^n/n^{1+c})$. Крут–Лев–Пах, Элленберг–Гейсвейт: $O(2{,}756^n)$ полиномиальным методом.</div></details>
+ </div>
+ <p class="pre">Нужно знать заранее: <a href="#w5-cnt">лемма о подсчёте</a>, <a href="#w5-incr">прирост плотности</a>.</p>
+ <div class="stmt">Пусть $A\subseteq\mathbb F_3^n$, $N=3^n$, и $A$ не содержит нетривиальных решений уравнения $x+y=2z$. Тогда <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-O">$|A|=O\bigl(\frac{N}{\log N}\bigr)=O\bigl(\frac{3^n}{n}\bigr)$</span>.<br><b>Объединённая лемма.</b> Если такое $A$ имеет плотность $\delta$ и $N>2\delta^{-2}$, то есть гиперплоскость $H$ и $x$ с $|A\cap(H+x)|\ge(\delta+\tfrac{\delta^2}{4})|H|$. <span class="warn" title="На слайде записано иначе">⚠</span></div>
+ <h3 id="w5-rothF3-ex">Примеры</h3>
+ <div class="ex"><b>Малые размерности (проверено перебором):</b> максимальный размер множества без прогрессий в $\mathbb F_3^1,\mathbb F_3^2,\mathbb F_3^3$ — $2,4,9$. В $\mathbb F_3^4$ — 20 (известный результат; это 20 карт игры SET без «сета»).</div>
+ <div class="ex"><b>Геометрия:</b> в $\mathbb F_3^n$ любые две точки $x\ne y$ лежат ровно на одной прямой, третья её точка $z=-x-y$. Множество без прогрессий = множество без трёх точек на прямой («cap set»).</div>
+ <div class="ex"><b>Почему теорема асимптотическая:</b> $A=\{0,1\}^2\subset\mathbb F_3^2$, $\delta=4/9$. Условие $N>2\delta^{-2}$ не выполнено ($9&lt;10{,}1$), поэтому лемма ничего не гарантирует. Прирост здесь всё равно есть (слой $x_1=0$ даёт плотность $2/3$), но в малых размерностях доказательство не работает — оно рассчитано на большие $n$.</div>
+ <h3 id="w5-rothF3-pr">Подробное доказательство</h3>
+ <p><b>Идея в одной фразе:</b> или много прогрессий, или прирост плотности на гиперплоскости; плотность не может расти вечно, а пространство убывает медленно.</p>
+ <h4>Шаг 1. Объединённая лемма</h4>
+ <ol class="steps">
+  <li>Пусть $A$ без прогрессий, $|A|=\delta N$, $N>2\delta^{-2}$. Возьмём <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-alpha-choice">$\alpha=\delta^2/2$</span> (это $\delta\sqrt{\beta\gamma}/2$ при $B=C=A$).</li>
+  <li>Если бы $A$ было α-равномерным, по <a href="#w5-cnt">лемме о подсчёте</a> было бы <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-N-cond">$\ge\delta^3N^2/2>\delta N=|A|$</span> решений, т.е. нетривиальное решение. Противоречие.</li>
+  <li>Значит $A$ не α-равномерно, и по <a href="#w5-incr">лемме о приросте</a> на некоторой $H+x$ плотность $\ge\delta+\alpha/2=\delta+\delta^2/4$.</li>
+ </ol>
+ <h4>Шаг 2. Итерация</h4>
+ <ol class="steps">
+  <li>$A_0=A$, $H_0=\mathbb F_3^n$, $\delta_0=\delta$.</li>
+  <li>Если $|H_i|>2\delta_i^{-2}$, применяем лемму к <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-iso">$A_i\subseteq H_i\cong\mathbb F_3^{n-i}$</span>: получаем $H_{i+1}\le H_i$ коразмерности 1 и $x_{i+1}$; полагаем <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-trans">$A_{i+1}=(A_i-x_{i+1})\cap H_{i+1}$</span>.<span class="why">сдвиг и пересечение не создают прогрессий: если $x+y=2z$ в $A_{i+1}$, то сдвинутые точки дают решение в $A_i$.</span></li>
+  <li>$\delta_{i+1}\ge\delta_i+\delta_i^2/4\ge\delta_i+\delta^2/4$.</li>
+ </ol>
+ <h4>Шаг 3. Число шагов</h4>
+ <ol class="steps">
+  <li>Пока плотность между $2^k\delta$ и $2^{k+1}\delta$, каждый шаг добавляет $\ge(2^k\delta)^2/4$, поэтому шагов на этом участке <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-steps">$\le\frac{2^k\delta}{(2^k\delta)^2/4}=\frac{4}{2^k\delta}$</span>.</li>
+  <li>Всего <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-geom">$K\le\frac4\delta(1+\frac12+\frac14+\dots)=\frac8\delta$</span>. <span class="warn" title="На слайде записано иначе">⚠</span></li>
+  <li>Плотность не превосходит 1, поэтому больше $K$ шагов сделать нельзя.</li>
+ </ol>
+ <h4>Шаг 4. Почему алгоритм не может остановиться раньше — вывод оценки</h4>
+ <ol class="steps">
+  <li>Алгоритм останавливается только если $|H_i|\le2\delta_i^{-2}$. Но <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-Hsize">$|H_i|=3^{-i}N\ge3^{-8/\delta}N$</span> и $2\delta_i^{-2}\le2\delta^{-2}$.</li>
+  <li>Если $3^{-8/\delta}N>2\delta^{-2}$, алгоритм сделал бы больше $8/\delta$ шагов — противоречие. Значит $3^{-8/\delta}N\le2\delta^{-2}$.</li>
+  <li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-logs">Логарифмируем: $n\ln3=\ln N\le\frac{8\ln3}{\delta}+\ln\frac2{\delta^2}\le\frac{C}{\delta}$</span>. Отсюда $\delta\le C/n$ и $|A|=\delta N\le C\cdot3^n/n$.</li>
+ </ol>
+ <div class="trap"><b>Где путаются.</b> (1) Константы ($\delta^2/2$ или $\delta^2/4$, $4/\delta$ или $8/\delta$) не важны — важно, что прирост порядка $\delta^2$, а шагов $O(1/\delta)$. (2) Условие $N>2\delta^{-2}$ нужно, чтобы главный член леммы о подсчёте превысил число тривиальных решений.</div>
+ <a class="back" href="#r-rothF3">← к конспекту</a>
+</article>
+
+<!-- ---------- Рот в [N] ---------- -->
+<article id="w5-roth">
+ <h2>Теорема Рота (1953) в $\{1,\dots,N\}$</h2>
+ <div class="meta"><span>★★★</span><span>на лекции 5 — формулировка; доказательство в лекции 6</span></div>
+ <div class="say" id="w5-roth-say">
+  <h3>Как рассказать</h3>
+  <p>Если $A\subseteq[N]$ не содержит прогрессий длины 3, то $|A|=O(N/\log\log N)$; в частности $|A|=o(N)$ — частный случай теоремы Семереди для $k=3$. План как в $\mathbb F_3^n$: равномерность ⇒ много прогрессий; неравномерность ⇒ прирост плотности на длинной подпрогрессии, где характер почти постоянен. Подпрогрессия имеет длину $\approx\sqrt N$, отсюда $\log\log N$.</p>
+ </div>
+ <div class="stmt">Если $A\subseteq\{1,\dots,N\}$ не содержит прогрессий длины три, то $|A|=O\bigl(\frac{N}{\log\log N}\bigr)$.</div>
+ <h3 id="w5-roth-ex">Примеры</h3>
+ <div class="ex"><b>Числа без цифры 2 в троичной записи</b> (меньше $3^m$): прогрессий длины 3 нет, так как при сложении $x+y$ нет переносов и $x+y=2z$ влечёт совпадение цифр. Размер $2^m=N^{\log_32}\approx N^{0{,}63}$ — далеко от $N/\log\log N$.</div>
+ <div class="ex"><b>Беренд (неделя 6)</b> строит множество размера $Ne^{-c\sqrt{\log N}}$ — намного больше любой степени $N^{1-\varepsilon}$.</div>
+ <h3 id="w5-roth-pr">Доказательство</h3>
+ <p>Разбирается в неделе 6. Отличия от $\mathbb F_3^n$: переход от $[N]$ к $\mathbb Z_N$ (берут $B=C$ — часть $A$ в средней трети, чтобы не было «перескока»), и лемма о разбиении $[N]$ на прогрессии, на которых $e(rx/N)$ почти постоянен.</p>
+ <a class="back" href="#r-roth">← к конспекту</a>
+</article>
+
+<!-- ---------- Блум ---------- -->
+<article id="w5-bloom">
+ <h2>Блум (2014) и современные оценки в теореме Рота</h2>
+ <div class="meta"><span>★</span><span>без доказательства</span></div>
+ <div class="say" id="w5-bloom-say">
+  <h3>Как рассказать</h3>
+  <p>Оценку Рота многократно улучшали (Хис-Браун, Семереди, Бургейн, Сандерс). На слайде — Блум (2014): $O(N(\log\log N)^4/\log N)$. В 2023 году Келли и Мека получили принципиально лучшую оценку $N\exp(-c(\log N)^{1/12})$; Блум и Сисаск улучшили показатель до $1/9$. Это уже близко по форме к нижней оценке Беренда $N\exp(-c\sqrt{\log N})$.</p>
+ </div>
+ <div class="stmt">Блум (2014): если $A\subseteq[N]$ без прогрессий длины 3, то $|A|=O\bigl(N\frac{(\log\log N)^4}{\log N}\bigr)$.</div>
+ <h3 id="w5-bloom-pr">Доказательство</h3>
+ <p>На лекции не доказывалось. Методы: множества Бора (неделя 7) и почти периодичность (неделя 8) — именно на них построен и прорыв Келли–Меки.</p>
+ <a class="back" href="#r-bloom">← к конспекту</a>
+</article>
+
+<!-- ---------- Бэйтман–Кац ---------- -->
+<article id="w5-bk">
+ <h2>Теорема Бэйтмана–Каца (2011)</h2>
+ <div class="meta"><span>★</span><span>без доказательства</span></div>
+ <div class="say" id="w5-bk-say">
+  <h3>Как рассказать</h3>
+  <p>Бэйтман и Кац улучшили оценку Мешулама $3^n/n$ до $3^n/n^{1+c}$ для некоторой абсолютной константы $c>0$. Важна как первый «пробой» естественного барьера метода прироста плотности; разбирали очень тонкую структуру множеств с большим спектром.</p>
+ </div>
+ <div class="stmt">Если $A\subseteq\mathbb F_3^n$ без нетривиальных решений $x+y=2z$, то $|A|=O\bigl(\frac{3^n}{n^{1+c}}\bigr)$, $c>0$.</div>
+ <h3 id="w5-bk-pr">Доказательство</h3>
+ <p>На лекции не доказывалось.</p>
+ <a class="back" href="#r-bk">← к конспекту</a>
+</article>
+
+<!-- ---------- Cap set ---------- -->
+<article id="w5-capset">
+ <h2>Проблема cap set: Крут–Лев–Пах, Элленберг–Гейсвейт (2016)</h2>
+ <div class="meta"><span>★★</span><span>без доказательства</span></div>
+ <div class="say" id="w5-capset-say">
+  <h3>Как рассказать</h3>
+  <p>Множество в $\mathbb F_3^n$ без трёх точек на прямой имеет размер $\ll2{,}756^n$ — экспоненциально меньше $3^n$. Это доказано полиномиальным методом: Крут, Лев и П. Пах сделали это для $\mathbb Z_4^n$, а Элленберг и Гейсвейт перенесли на $\mathbb F_3^n$. Фурье-метод даёт лишь $3^n/n^{1+c}$. Снизу известны конструкции размера примерно $2{,}2^n$.</p>
+ </div>
+ <div class="stmt">Если $A\subseteq\mathbb F_3^n$ без нетривиальных решений $x+y=2z$, то $|A|\ll2{,}756^n$.</div>
+ <h3 id="w5-capset-ex">Примеры нижних оценок</h3>
+ <div class="ex"><b>$\{0,1\}^n$:</b> $2^n$ точек (<a href="#w5-z2">задача 5.2</a>).</div>
+ <div class="ex"><b>Произведения:</b> если $A\subseteq\mathbb F_3^a$ и $B\subseteq\mathbb F_3^b$ без прогрессий, то и $A\times B$ без прогрессий. Беря степени 20-точечного множества из $\mathbb F_3^4$, получаем $20^{n/4}\approx2{,}11^n$.</div>
+ <h3 id="w5-capset-pr">Доказательство</h3>
+ <p>На лекции не доказывалось (у Жао — разд. 6.5). Идея: функция $[x+y+z=0]$ на $A\times A\times A$ — «диагональный» тензор, его ранг (slice rank) равен $|A|$; с другой стороны, он записывается многочленом низкой степени, и ранг такого многочлена не больше $3\cdot\#\{\text{мономов степени}\le2n/3\}\approx2{,}756^n$.</p>
+ <a class="back" href="#r-capset">← к конспекту</a>
+</article>
+
+<!-- =================== ЗАДАЧИ =================== -->
+<style>
+#w5-tasks h2{font-size:clamp(28px,3.5vw,38px);margin-top:56px}
+.task{border-top:2px solid var(--ink);padding-top:20px;margin-top:36px;max-width:900px}
+.task h3{font-size:24px}
+.verdict{display:inline-block;margin:8px 0;padding:6px 12px;border-radius:999px;background:light-dark(#e3f4ea,#123222);color:var(--ok);font-weight:600;font-size:14px}
+.cond{background:var(--soft);border-radius:12px;padding:12px 16px;margin:10px 0}
+.trick{border-left:4px solid var(--acc);padding:6px 14px;margin:12px 0}
+</style>
+<section id="w5-tasks">
+ <h2>Задачи недели 5</h2>
+ <p class="lead">Все шесть решений из ваших файлов я проверил: ошибок в них нет. Ниже — разбор каждой задачи, главный приём и модификации с решениями, чтобы тренироваться на вариантах.</p>
+
+ <div class="task" id="w5-z1">
+  <h3>Задача 5.1. Большое множество без решений $x+y+z=0$ в $\mathbb F_2^n$</h3>
+  <span class="verdict">✓ решение в файле верное</span>
+  <div class="cond">Построить $A\subseteq\mathbb F_2^n$, $|A|=2^{n-1}$, без нетривиальных решений $x+y+z=0$. (Пример показывает: если уравнение не инвариантно относительно сдвигов, большие множества без решений существуют.)</div>
+  <h4>Решение</h4>
+  <p>$A=\{x:x_1=1\}$, $|A|=2^{n-1}$. Для $x,y,z\in A$ первая координата суммы равна <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-mod">$1+1+1=1\ne0$</span>. Значит решений нет вообще, даже тривиальных.</p>
+  <div class="trick"><b>Приём.</b> Смотрим на одну линейную функцию ($x\mapsto x_1$): на $A$ она постоянна и равна $c$, а уравнение даёт $c(a_1+\dots+a_k)$, где $a_j$ — коэффициенты. Если сумма коэффициентов $\ne0$ (здесь $1+1+1=1$), выбираем $c\ne0$ — решений нет. Для «инвариантных» уравнений вроде $x+y=2z$ сумма коэффициентов равна 0, и приём не работает — поэтому теорема Рота нетривиальна.</div>
+  <h4>Модификации</h4>
+  <details><summary>(а) Докажите, что $2^{n-1}$ — максимум.</summary><div>Если $0\in A$, то $0+0+0=0$ — решение; значит $0\notin A$. Возьмём $a\in A$. Множества $A$ и $A+a$ не пересекаются: если $x+a=y$ с $x,y\in A$, то $x+y+a=0$ — решение. Значит $2|A|\le2^n$.</div></details>
+  <details><summary>(б) Почему тот же приём не работает для $x+y+z+w=0$ в $\mathbb F_2^n$?</summary><div>Сумма коэффициентов $1+1+1+1=0$ в $\mathbb F_2$: на $\{x_1=1\}$ первая координата суммы равна 0. Уравнение инвариантно относительно сдвигов.</div></details>
+  <details><summary>(в) Найдите множество плотности $\approx1/3$ без решений $x+y+z=0$ в $\mathbb F_p^n$, $p\ge5$.</summary><div>$S=\{s\in\mathbb Z:p/3&lt;s&lt;2p/3\}$, $A=\{x:x_1\in S\}$. Сумма трёх элементов $S$ лежит строго между $p$ и $2p$, поэтому не делится на $p$. Пример: $p=7$, $S=\{3,4\}$; суммы трёх элементов $9,\dots,12\equiv2,\dots,5\pmod7$ — ни одна не 0.</div></details>
+  <details><summary>(г) Связь с неделей 2.</summary><div>В $\mathbb F_2$ $x+y+z=0\iff x+y=z$. Значит $A$ — множество без решений уравнения Шура, т.е. sum-free; максимальное sum-free в $\mathbb F_2^n$ имеет размер $2^{n-1}$.</div></details>
+ </div>
+
+ <div class="task" id="w5-z2">
+  <h3>Задача 5.2. Множество размера $2^n$ без прогрессий в $\mathbb F_3^n$</h3>
+  <span class="verdict">✓ решение в файле верное</span>
+  <div class="cond">Найти $A\subseteq(\mathbb Z/3\mathbb Z)^n$, $|A|\ge2^n$, без нетривиальных решений $x+y=2z$.</div>
+  <h4>Решение</h4>
+  <p>$A=\{0,1\}^n$. Покоординатно $x_i+y_i\equiv2z_i\pmod3$ при $x_i,y_i,z_i\in\{0,1\}$: если $z_i=0$, то $x_i+y_i\in\{0,1,2\}$ делится на 3 только при $x_i=y_i=0$; если $z_i=1$, то $x_i+y_i\equiv2$ только при $x_i=y_i=1$. Значит $x=y=z$.</p>
+  <div class="trick"><b>Приём.</b> Свести задачу к одной координате и взять декартово произведение: если в $\mathbb F_3$ множество $S$ без прогрессий, то $S^n$ без прогрессий в $\mathbb F_3^n$.</div>
+  <h4>Модификации</h4>
+  <details><summary>(а) Докажите: произведение двух множеств без прогрессий — без прогрессий.</summary><div>$A\subseteq\mathbb F_3^a$, $B\subseteq\mathbb F_3^b$. Если $(x,x')+(y,y')=2(z,z')$, то $x+y=2z$ в $A$ и $x'+y'=2z'$ в $B$; оба решения тривиальны, значит $(x,x')=(y,y')=(z,z')$.</div></details>
+  <details><summary>(б) Выведите $|A|\ge20^{\lfloor n/4\rfloor}$ и сравните с $2^n$.</summary><div>В $\mathbb F_3^4$ есть множество из 20 точек без прогрессий (SET). Его степень по (а) даёт $20^{n/4}\approx2{,}115^n>2^n$.</div></details>
+  <details><summary>(в) Оптимально ли $\{0,1\}^n$ при малых $n$?</summary><div>Перебор: максимумы в $\mathbb F_3^1,\mathbb F_3^2,\mathbb F_3^3$ равны $2,4,9$. При $n=1,2$ — оптимально; при $n=3$ уже нет ($9>8$).</div></details>
+  <details><summary>(г) Работает ли $\{0,1\}^n$ в $\mathbb F_5^n$?</summary><div>Да (проверено перебором для $n\le3$): $x_i+y_i\in\{0,1,2\}$, $2z_i\in\{0,2\}$, по модулю 5 нет «перескока», и совпадение возможно лишь при $x_i=y_i=z_i$.</div></details>
+ </div>
+
+ <div class="task" id="w5-z3">
+  <h3>Задача 5.3. Формула обращения</h3>
+  <span class="verdict">✓ решение в файле верное</span>
+  <div class="cond">Для $\widehat f(\chi)=\sum_xf(x)\overline{\chi(x)}$ доказать $f(x)=\frac1N\sum_{\chi\in\widehat G}\widehat f(\chi)\chi(x)$.</div>
+  <h4>Решение</h4>
+  <ol class="steps">
+   <li>Подставить определение: $\frac1N\sum_\chi\sum_yf(y)\overline{\chi(y)}\chi(x)$.</li>
+   <li>Переставить суммы: $\frac1N\sum_yf(y)\sum_\chi\chi(x)\overline{\chi(y)}$.</li>
+   <li>Двойственная ортогональность: внутренняя сумма $=N[x=y]$. Остаётся $f(x)$.</li>
+  </ol>
+  <div class="trick"><b>Приём «раскрыть — переставить — ортогональность».</b> Им же доказываются Планшерель, Парсеваль, формулы задач 5.5 и 5.6.</div>
+  <h4>Модификации</h4>
+  <details><summary>(а) Выведите Парсеваль из формулы обращения.</summary><div>$\sum_x|f(x)|^2=\sum_x f(x)\overline{f(x)}=\sum_xf(x)\frac1N\sum_\chi\overline{\widehat f(\chi)}\,\overline{\chi(x)}=\frac1N\sum_\chi\overline{\widehat f(\chi)}\sum_xf(x)\overline{\chi(x)}=\frac1N\sum_\chi|\widehat f(\chi)|^2$.</div></details>
+  <details><summary>(б) Запишите обращение явно в $\mathbb F_2^n$.</summary><div>$f(x)=2^{-n}\sum_{r\in\mathbb F_2^n}\widehat f(r)(-1)^{\langle r,x\rangle}$, где $\widehat f(r)=\sum_xf(x)(-1)^{\langle r,x\rangle}$ (сопряжение не нужно — значения $\pm1$).</div></details>
+  <details><summary>(в) Восстановите $A=\{0,1\}\subset\mathbb Z_4$ по $\widehat A=(2,1-i,0,1+i)$ в точке $x=1$.</summary><div>$\chi_r(1)=i^r$: $\frac14(2+(1-i)i+0+(1+i)(-i))=\frac14(2+i+1+(-i+1))=\frac14\cdot4=1$. ✓</div></details>
+ </div>
+
+ <div class="task" id="w5-z4">
+  <h3>Задача 5.4. Фурье при растяжении аргумента</h3>
+  <span class="verdict">✓ решение в файле верное</span>
+  <div class="cond">$f:\mathbb Z_N\to\mathbb C$, $(a,N)=1$, $g(x)=f(ax)$. Доказать $\widehat g(r)=\widehat f(r/a)$.</div>
+  <h4>Решение</h4>
+  <p>$\widehat g(r)=\sum_xf(ax)e(-rx/N)$. Замена $y=ax$ — биекция $\mathbb Z_N$ (так как $a$ обратим), <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-inverse">$x=a^{-1}y$</span>, $rx=(ra^{-1})y$. Получаем $\sum_yf(y)e(-(r/a)y/N)=\widehat f(r/a)$.</p>
+  <div class="trick"><b>Приём.</b> Замена переменной по биекции группы. Именно здесь нужна взаимная простота: умножение на $a$ должно быть перестановкой $\mathbb Z_N$.</div>
+  <h4>Модификации</h4>
+  <details><summary>(а) Сдвиг: $g(x)=f(x+t)$. Найдите $\widehat g$.</summary><div>Замена $y=x+t$: $\widehat g(r)=e(rt/N)\widehat f(r)$. Модуль не меняется: сдвиг множества не меняет $|\widehat A|$.</div></details>
+  <details><summary>(б) Отражение: $g(x)=f(-x)$.</summary><div>$\widehat g(r)=\widehat f(-r)$; для вещественной $f$ это $\overline{\widehat f(r)}$. В частности $\widehat{-A}=\overline{\widehat A}$.</div></details>
+  <details><summary>(в) Покажите, что без условия $(a,N)=1$ утверждение ложно.</summary><div>$N=4$, $a=2$, $f=1_{\{1\}}$. Тогда $g(x)=f(2x)=0$ для всех $x$ (так как $2x\in\{0,2\}$), $\widehat g\equiv0$, а $|\widehat f(r)|=1$ при всех $r$. Да и $r/2$ в $\mathbb Z_4$ не определено.</div></details>
+  <details><summary>(г) Зачем это в курсе?</summary><div>Растяжение на обратимое $a$ переводит прогрессии в прогрессии и сохраняет набор модулей $|\widehat A|$ (переставляя частоты). Поэтому энергия, спектр и равномерность инвариантны относительно растяжений; это используется при переходе к подпрогрессиям в неделе 6.</div></details>
+ </div>
+
+ <div class="task" id="w5-z5">
+  <h3>Задача 5.5. Аддитивная энергия через четвёртый момент</h3>
+  <span class="verdict">✓ решение в файле верное</span>
+  <div class="cond">Доказать $E(A)=\#\{a_1+a_2=a_3+a_4\}=\frac1N\sum_\chi|\widehat A(\chi)|^4$.</div>
+  <h4>Решение</h4>
+  <ol class="steps">
+   <li>$r(x)=(A*A)(x)$ — число пар с суммой $x$; четвёрок с общей суммой $x$ ровно $r(x)^2$, поэтому $E(A)=\sum_xr(x)^2$.</li>
+   <li>Парсеваль для <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-conj">вещественной $r$</span>: $\sum_xr(x)^2=\frac1N\sum_\chi|\widehat r(\chi)|^2$.</li>
+   <li>$\widehat r=\widehat{A*A}=\widehat A^2$, поэтому $|\widehat r|^2=|\widehat A|^4$.</li>
+  </ol>
+  <div class="trick"><b>Приём.</b> Комбинаторную величину записать как $\sum(\text{свёртка})^2$, затем Парсеваль + Фурье свёртки.</div>
+  <h4>Модификации</h4>
+  <details><summary>(а) Докажите $E(A)\ge|A|^4/N$ и $E(A)\ge|A|^4/|A+A|$.</summary><div>Первое: в $\frac1N\sum|\widehat A|^4$ оставить $r=0$. Второе: Коши–Буняковский для $\sum_{x\in A+A}r(x)=|A|^2$.</div></details>
+  <details><summary>(б) Найдите энергию прогрессии длины $k$.</summary><div>$r(s)=\min(s+1,2k-1-s)$ для $s=0,\dots,2k-2$. $E=2\sum_{j=1}^{k-1}j^2+k^2=\frac{2k^3+k}3$. Для $k=3$: 19.</div></details>
+  <details><summary>(в) Обобщите на $T_k(A)=\#\{a_1+\dots+a_k=a'_1+\dots+a'_k\}$.</summary><div>Тем же рассуждением с $r=A*\dots*A$ ($k$ раз): $T_k(A)=\frac1N\sum_r|\widehat A(r)|^{2k}$ (используется в неделе 7).</div></details>
+ </div>
+
+ <div class="task" id="w5-z6">
+  <h3>Задача 5.6. Формула $\widehat A(u)=\frac1N\sum_r\widehat A(r)\overline{\widehat A(r-u)}$</h3>
+  <span class="verdict">✓ решение в файле верное</span>
+  <div class="cond">$A\subseteq\mathbb Z_N$. Доказать формулу для любого $u\in\mathbb Z_N$. Подсказка: $A=A\cdot A$.</div>
+  <h4>Решение</h4>
+  <ol class="steps">
+   <li>Раскрыть: $\widehat A(r)=\sum_xA(x)e(-rx/N)$, $\overline{\widehat A(r-u)}=\sum_yA(y)e((r-u)y/N)$.</li>
+   <li>Переставить суммы: $\sum_{x,y}A(x)A(y)e(-uy/N)\cdot\frac1N\sum_re(r(y-x)/N)$.</li>
+   <li>Внутренняя сумма $=[x=y]$; остаётся $\sum_xA(x)^2e(-ux/N)=\sum_xA(x)e(-ux/N)=\widehat A(u)$, так как $A^2=A$.</li>
+  </ol>
+  <div class="trick"><b>Взгляд сверху.</b> Это Планшерель для функций $A$ и $A\cdot\chi_u$: $\widehat{A\chi_u}(r)=\widehat A(r-u)$. Или формула $\widehat{fg}=\frac1N\widehat f*\widehat g$ при $f=g=A$.</div>
+  <h4>Модификации</h4>
+  <details><summary>(а) Что получится при $u=0$?</summary><div>$|A|=\frac1N\sum_r|\widehat A(r)|^2$ — Парсеваль для индикатора.</div></details>
+  <details><summary>(б) Докажите общую формулу $\widehat{fg}(u)=\frac1N\sum_r\widehat f(r)\widehat g(u-r)$.</summary><div>Раскрыть $\widehat f(r)\widehat g(u-r)=\sum_{x,y}f(x)g(y)e(-(rx+(u-r)y)/N)$, суммировать по $r$: $\frac1N\sum_re(-r(x-y)/N)=[x=y]$. Остаётся $\sum_xf(x)g(x)e(-ux/N)$. Для вещественной $A$: $\widehat A(u-r)=\overline{\widehat A(r-u)}$, получаем задачу.</div></details>
+  <details><summary>(в) Выведите: если $|\widehat A(u)|\ge\varepsilon|A|$, то $\sum_r|\widehat A(r)||\widehat A(r-u)|\ge\varepsilon N|A|$.</summary><div>Сразу из формулы и неравенства треугольника. Такая «связь сдвигов спектра» — начало леммы Бургейна (неделя 7).</div></details>
+ </div>
+ <a class="back" href="#w5">↑ к началу недели 5</a>
+</section>
+</div>
+</section>
+
+<section id="v-basics" class="band" hidden>
+<div class="wrap">
+ <h1 style="font-size:clamp(30px,4vw,44px)">Основы</h1>
+ <p class="lead" style="max-width:72ch">Базовые факты, на которых держатся доказательства курса: комплексные числа на окружности, суммы, неравенства, обозначения. Если в пояснении что-то непонятно — ответ, скорее всего, здесь.</p>
+ <div id="basics-list"></div>
+</div>
+</section>
+
+<!-- =================== СЛОВАРЬ =================== -->
+<style>
+dl.gl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:0;max-width:980px;margin-top:18px}
+dl.gl dt,dl.gl dd{padding:10px 8px;border-bottom:1px solid var(--line);margin:0}
+dl.gl dt{font-weight:600}
+@media(max-width:600px){dl.gl{grid-template-columns:1fr}dl.gl dt{border:0;padding-bottom:0}}
+</style>
+<section id="v-glossary" class="band" hidden>
+<div class="wrap">
+ <h1 style="font-size:clamp(30px,4vw,44px)">Словарь обозначений</h1>
+ <p class="lead" style="max-width:72ch">Обозначения в том виде, как они используются в лекциях. Пополняется вместе с неделями.</p>
+ <dl class="gl">
+  <dt>$G$, $N=|G|$</dt><dd>Конечная абелева группа и её размер. Обычно $\mathbb Z_N$ или $\mathbb F_p^n$ (тогда $N=p^n$).</dd>
+  <dt>$\mathbb Z_N=\mathbb Z/N\mathbb Z$</dt><dd>Вычеты по модулю $N$ со сложением.</dd>
+  <dt>$\mathbb F_p^n$</dt><dd>Векторы длины $n$ с координатами из $\{0,\dots,p-1\}$, сложение покоординатно по модулю $p$. $\langle x,r\rangle=\sum x_ir_i \bmod p$.</dd>
+  <dt>$[N]$</dt><dd>$\{1,2,\dots,N\}$.</dd>
+  <dt>$A+B$, $A-B$, $kA$</dt><dd>$\{a+b\}$, $\{a-b\}$, $A+\dots+A$ ($k$ раз). Не путать $kA$ (сумма) и $k\cdot A$ (растяжение $\{ka\}$).</dd>
+  <dt>$A(x)$, $1_A$</dt><dd>Индикатор: $1$ при $x\in A$, иначе $0$.</dd>
+  <dt>$\delta$</dt><dd>Плотность $|A|/N$.</dd>
+  <dt>Черта и крышка</dt><dd>$\overline{z}$ (черта) — комплексное сопряжение; $\widehat f$ (крышка) — преобразование Фурье. Не путать.</dd>
+  <dt>$e(t)$, $e_N(t)$</dt><dd>$e^{2\pi it}$ и $e^{2\pi it/N}$.</dd>
+  <dt>$\|t\|$</dt><dd>Расстояние от числа $t$ до ближайшего целого, $0\le\|t\|\le\frac12$.</dd>
+  <dt>$S^1$</dt><dd>Единичная окружность $\{z\in\mathbb C:|z|=1\}$.</dd>
+  <dt>$\chi$, $\chi_r$, $\widehat G$</dt><dd>Характер; в $\mathbb Z_N$ $\chi_r(x)=e(rx/N)$; группа всех характеров.</dd>
+  <dt>$\widehat f(r)$, $\widehat A(r)$</dt><dd>Коэффициент Фурье $\sum_xf(x)\overline{\chi_r(x)}$; для множества — $\sum_{a\in A}e(-ra/N)$.</dd>
+  <dt>$f_A=A-\delta$</dt><dd>Балансовая функция: индикатор минус плотность; сумма её значений равна 0.</dd>
+  <dt>$\|\widehat f\|_\infty$</dt><dd>$\max_r|\widehat f(r)|$.</dd>
+  <dt>$f*g$</dt><dd>Свёртка $\sum_yf(y)g(x-y)$; $(A*B)(x)=r_{A+B}(x)$ — число представлений $x=a+b$.</dd>
+  <dt>$f\circ g$</dt><dd>$\sum_yf(y)g(y-x)$, т.е. $f*(g(-\cdot))$; $(A\circ B)$ считает представления разностями.</dd>
+  <dt>$E(A)$, $T_k(A)$</dt><dd>Аддитивная энергия (число $a_1+a_2=a_3+a_4$) и её обобщение для $k$ слагаемых.</dd>
+  <dt>AP, $AP_3$, $AP_k$</dt><dd>Арифметическая прогрессия; длины 3; длины $k$. «Без $AP_3$» = без нетривиальных решений $x+y=2z$.</dd>
+  <dt>Нетривиальное решение</dt><dd>Для $x+y=2z$ — решение, в котором не все переменные равны (в группах без элементов порядка 2 тогда все три различны).</dd>
+  <dt>α-равномерное</dt><dd>Все коэффициенты Фурье балансовой функции $\le\alpha N$ по модулю.</dd>
+  <dt>$H^\perp$</dt><dd>Аннулятор подпространства: векторы $r$ с $\langle r,h\rangle=0$ для всех $h\in H$.</dd>
+  <dt>Коразмерность, codim</dt><dd>$n-\dim H$. Гиперплоскость — коразмерность 1, $|H|=N/p$.</dd>
+  <dt>Cap set</dt><dd>Множество в $\mathbb F_3^n$ без трёх точек на одной прямой = без нетривиальных $x+y=2z$.</dd>
+  <dt>$O(\cdot)$, $\ll$</dt><dd>$f=O(g)$ и $f\ll g$: $f\le Cg$ для некоторой константы $C$.</dd>
+  <dt>$o(\cdot)$</dt><dd>$f=o(g)$: $f/g\to0$.</dd>
+  <dt>Прирост плотности</dt><dd>Переход к подструктуре (гиперплоскости, подпрогрессии), где плотность множества заметно выше исходной.</dd>
+ </dl>
+</div>
+</section>
+
+<div id="hints" hidden>
+
+<div data-k="b-circle"><h5>Числа на единичной окружности, $e(t)$</h5>
+<p>$e(t)=e^{2\pi i t}=\cos2\pi t+i\sin2\pi t$ — точка на окружности радиуса 1, повёрнутая на долю $t$ полного оборота: $e(0)=1$, $e(\tfrac14)=i$, $e(\tfrac12)=-1$, $e(\tfrac34)=-i$.</p>
+<ul><li>$|e(t)|=1$ всегда.</li><li>$e(a)e(b)=e(a+b)$ — повороты складываются; $e(t)^k=e(kt)$.</li><li>$e(t)=1$ ⇔ $t$ — целое число (целое число оборотов). Поэтому $e(rx/N)$ не меняется при замене $x$ на $x+N$.</li></ul></div>
+
+<div data-k="b-conj"><h5>Комплексное сопряжение (черта сверху)</h5>
+<p>$\overline{a+bi}=a-bi$ — отражение относительно горизонтальной оси. Не путать с крышкой $\widehat{f}$ — это преобразование Фурье.</p>
+<ul><li>$\overline{zw}=\bar z\,\bar w$, $\ \overline{z+w}=\bar z+\bar w$, $\ \overline{\bar z}=z$; у вещественного числа черта ничего не меняет.</li><li>$z\bar z=|z|^2$. Поэтому для $|z|=1$: $\bar z=1/z$.</li><li>Примеры: $\overline{i}=-i=1/i$; $\ \overline{1-i}=1+i$; $\ \overline{e(t)}=e(-t)$.</li></ul></div>
+
+<div data-k="b-roots"><h5>Сумма корней из единицы равна нулю</h5>
+<p>Если $q\ne1$ и $q^N=1$, то $1+q+q^2+\dots+q^{N-1}=\frac{q^N-1}{q-1}=0$. Картинка: точки равномерно стоят по окружности, их «центр масс» — в нуле. Пример $N=4$, $q=i$: $1+i-1-i=0$.</p>
+<p>Следствие, которое используется постоянно: $\sum_{x\in\mathbb Z_N}e(rx/N)=N$ при $r=0$ и $=0$ при $r\ne0$ (здесь $q=e(r/N)$).</p></div>
+
+<div data-k="b-geom"><h5>Сумма геометрической прогрессии</h5>
+<p>$1+q+\dots+q^{n-1}=\frac{q^n-1}{q-1}$ при $q\ne1$. Проверка: умножьте левую часть на $q-1$ — сократится всё, кроме $q^n-1$. Числа: $1+2+4=\frac{8-1}{2-1}=7$.</p>
+<p>Бесконечная, при $|q|&lt;1$: $1+q+q^2+\dots=\frac1{1-q}$; например $1+\frac12+\frac14+\dots=2$.</p></div>
+
+<div data-k="b-mod"><h5>Вычеты по модулю $N$ и деление</h5>
+<p>В $\mathbb Z_N$ складывают и умножают с остатком от деления на $N$. «Поделить на $a$» — умножить на $a^{-1}$, где $a\cdot a^{-1}\equiv1$. Такое $a^{-1}$ есть ровно при $\mathrm{НОД}(a,N)=1$.</p>
+<ul><li>$\mathbb Z_7$: $3^{-1}=5$, так как $3\cdot5=15=2\cdot7+1$.</li><li>$\mathbb Z_4$: у $2$ обратного нет — $2x\in\{0,2\}$, единицы не получить.</li><li>При нечётном $N$ число $2$ обратимо, поэтому из $2x=0$ следует $x=0$.</li></ul></div>
+
+<div data-k="b-ind"><h5>Индикатор множества $A(x)$</h5>
+<p>$A(x)=1$ при $x\in A$ и $0$ иначе. Свойства:</p>
+<ul><li>$\sum_xA(x)=|A|$ — считаем единицы.</li><li>$A(x)^2=A(x)$, потому что $0^2=0$, $1^2=1$.</li><li>$A(x)B(x)$ — индикатор пересечения, поэтому $\sum_xA(x)B(x)=|A\cap B|$.</li></ul></div>
+
+<div data-k="b-iverson"><h5>Обозначение $[\ldots]$</h5>
+<p>$[\text{условие}]=1$, если условие верно, и $0$ иначе. Например, $[x=y]$ равно 1 только при $x=y$.</p>
+<p>Главное свойство: $\sum_yg(y)\,[x=y]=g(x)$ — от всей суммы остаётся одно слагаемое.</p></div>
+
+<div data-k="b-swap"><h5>Перестановка сумм</h5>
+<p>Конечную двойную сумму можно считать в любом порядке: $\sum_x\sum_yc_{x,y}=\sum_y\sum_xc_{x,y}$ — это сумма всех чисел таблицы, по строкам или по столбцам.</p>
+<p>Множитель, не зависящий от переменной суммирования, выносится: $\sum_yf(x)g(y)=f(x)\sum_yg(y)$.</p></div>
+
+<div data-k="b-factor"><h5>Произведение сумм и двойная сумма</h5>
+<p>$\bigl(\sum_ya_y\bigr)\bigl(\sum_zb_z\bigr)=\sum_{y,z}a_yb_z$: раскрываем скобки, каждое слагаемое первой суммы умножается на каждое второй. Пример: $(a_1+a_2)(b_1+b_2)=a_1b_1+a_1b_2+a_2b_1+a_2b_2$.</p>
+<p>Обратно: если слагаемое двойной суммы — произведение «части только с $y$» на «часть только с $z$», то сумма распадается в произведение двух сумм.</p></div>
+
+<div data-k="b-bij"><h5>Замена переменной (сдвиг) в сумме по группе</h5>
+<p>Если $x$ пробегает всю группу, то $x+a$ тоже пробегает всю группу, ровно по разу, только в другом порядке. Поэтому $\sum_xF(x)=\sum_xF(x+a)$.</p>
+<p>Пример $\mathbb Z_4$, $a=1$: $F(0)+F(1)+F(2)+F(3)=F(1)+F(2)+F(3)+F(0)$. То же верно для любой перестановки: $x\mapsto ax$ при обратимом $a$, $x\mapsto-x$, $r\mapsto-2r$ при нечётном $N$.</p></div>
+
+<div data-k="b-tri"><h5>Неравенство треугольника</h5>
+<p>$|z_1+\dots+z_k|\le|z_1|+\dots+|z_k|$: длина суммы векторов не больше суммы длин. Равенство — когда все $z_j$ направлены одинаково. Пример: $|1+i|=\sqrt2\le1+1$.</p>
+<p>Следствие: $\bigl|\sum_xf(x)e(\dots)\bigr|\le\sum_x|f(x)|$, так как $|e(\dots)|=1$.</p></div>
+
+<div data-k="b-cs"><h5>Неравенство Коши–Буняковского для сумм</h5>
+<p>$\bigl|\sum_ra_rb_r\bigr|\le\bigl(\sum_r|a_r|^2\bigr)^{1/2}\bigl(\sum_r|b_r|^2\bigr)^{1/2}$. Пример: $a=(1,2)$, $b=(3,4)$: $11\le\sqrt5\cdot5\approx11{,}18$.</p>
+<p>Частый частный случай ($b_r=1$ на $k$ местах): $\bigl(\sum a_r\bigr)^2\le k\sum a_r^2$ — квадрат суммы не больше «число слагаемых × сумма квадратов».</p></div>
+
+<div data-k="b-norm"><h5>$\|t\|$ — расстояние до ближайшего целого</h5>
+<p>$\|2{,}3\|=0{,}3$, $\|2{,}8\|=0{,}2$, $\|5\|=0$; всегда $0\le\|t\|\le\frac12$.</p>
+<p>Смысл в курсе: $\|dr/N\|$ мало, когда $dr$ почти кратно $N$. Тогда $e(dr/N)\approx1$, и волна почти не «поворачивается» при шаге $d$.</p></div>
+
+<div data-k="b-harm"><h5>Гармоническая сумма</h5>
+<p>$1+\frac12+\frac13+\dots+\frac1m$ лежит между $\ln m$ и $\ln m+1$. Поэтому $\sum_{m\le N/2}\frac Nm\approx N\ln N$.</p></div>
+
+<div data-k="b-O"><h5>$O$, $\ll$, $o$</h5>
+<p>$f=O(g)$ и $f\ll g$ значат одно и то же: $f\le C\cdot g$ для некоторой постоянной $C$, не зависящей от $N$. $f=o(g)$: $f/g\to0$.</p>
+<p>Примеры: $5N+7=O(N)$; $\frac N{\log N}=o(N)$. Запись $|A|=O(3^n/n)$ значит $|A|\le C\cdot3^n/n$.</p></div>
+
+<!-- ===== неделя 5 ===== -->
+<div data-k="h-chi0"><h5>Почему $\chi(0)=1$</h5>
+<p>$0+0=0$, поэтому $\chi(0)=\chi(0+0)=\chi(0)\cdot\chi(0)$. Обозначим $c=\chi(0)$: $c=c^2$, т.е. $c(c-1)=0$. Так как $|c|=1$, $c\ne0$, значит $c=1$.</p></div>
+
+<div data-k="h-conj-chi"><h5>Почему $\overline{\chi(x)}=\chi(-x)$</h5>
+<ol><li>Черта — <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-conj">комплексное сопряжение</span>: $\overline{a+bi}=a-bi$.</li><li>Для числа на единичной окружности $z\bar z=|z|^2=1$, поэтому $\bar z=1/z$. Пример: $\bar i=-i$ и $i\cdot(-i)=1$.</li><li>Характер переводит сумму в произведение: $\chi(x)\chi(-x)=\chi(x+(-x))=\chi(0)=1$, значит $\chi(-x)=1/\chi(x)$.</li><li>Из шагов 2 и 3: $\overline{\chi(x)}=1/\chi(x)=\chi(-x)$.</li><li>Проверка на $\mathbb Z_4$: $\chi_1(1)=i$, $\overline i=-i$, а $\chi_1(-1)=\chi_1(3)=i^3=-i$. ✓</li></ol></div>
+
+<div data-k="h-Ghat"><h5>Что значит $\widehat G\cong G$</h5>
+<p>Характеры можно перемножать поточечно, и произведение характеров — снова характер. Для $\mathbb Z_N$ соответствие $r\leftrightarrow\chi_r$ — изоморфизм: $\chi_r\chi_s=\chi_{r+s}$, потому что $e(rx/N)e(sx/N)=e((r+s)x/N)$.</p>
+<p>Практический смысл: характеров ровно $N$, и их удобно нумеровать элементами $r$ самой группы — отсюда запись $\widehat f(r)$.</p></div>
+
+<div data-k="h-chi-mult"><h5>Произведение характеров на примере $\mathbb Z_4$</h5>
+<p>$\chi_1=(1,i,-1,-i)$, $\chi_2=(1,-1,1,-1)$. Перемножаем по точкам: $(1\cdot1,\ i\cdot(-1),\ (-1)\cdot1,\ (-i)(-1))=(1,-i,-1,i)=\chi_3$. Номера складываются: $1+2=3$.</p></div>
+
+<div data-k="h-i-powers"><h5>Степени $i$ и характеры $\mathbb Z_4$</h5>
+<p>$i=e(1/4)$: $i^0=1$, $i^1=i$, $i^2=-1$, $i^3=-i$, $i^4=1$, дальше по кругу. Поэтому $\chi_r(x)=e(rx/4)=i^{rx}$.</p>
+<p>Например, $\chi_r(2)=i^{2r}=(-1)^r$; $\ \chi_3(1)=i^3=-i$; $\ \chi_r(1)=i^r$.</p></div>
+
+<div data-k="h-omega"><h5>$\omega=e(1/3)$</h5>
+<p>Поворот на треть оборота: $\omega=-\frac12+\frac{\sqrt3}2i$. Свойства: $\omega^3=1$, $\ \omega^2=\bar\omega=\omega^{-1}$, $\ 1+\omega+\omega^2=0$ (вершины правильного треугольника).</p>
+<p>В $\mathbb F_3^n$: $\chi_r(x)=\omega^{\langle r,x\rangle}$, где $\langle r,x\rangle\in\{0,1,2\}$, так что характер принимает только три значения.</p></div>
+
+<div data-k="h-chiZN"><h5>Почему $\chi(x)=\chi(1)^x$ и $\chi(1)^N=1$</h5>
+<p>В $\mathbb Z_N$ $x=1+1+\dots+1$ ($x$ раз), поэтому $\chi(x)=\chi(1)\cdots\chi(1)=\chi(1)^x$.</p>
+<p>А $N\cdot1=0$ в $\mathbb Z_N$, значит $\chi(1)^N=\chi(0)=1$. Комплексные $z$ с $z^N=1$ — это $e(r/N)$, $r=0,\dots,N-1$: $N$ равномерно стоящих точек окружности. Пример $N=4$: $z\in\{1,i,-1,-i\}$.</p></div>
+
+<div data-k="h-orth-read"><h5>Как читать формулу ортогональности</h5>
+<p>Берём два характера, в каждой точке $x$ умножаем $\chi_1(x)$ на <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-conj">сопряжённое</span> к $\chi_2(x)$ и всё складываем.</p>
+<ul><li>Характеры одинаковые: $\chi(x)\overline{\chi(x)}=|\chi(x)|^2=1$ в каждой точке, сумма $N$.</li><li>Разные: сумма $0$. Пример $\mathbb Z_4$, $\chi_1$ и главный $\chi_0$: $1+i+(-1)+(-i)=0$.</li></ul></div>
+
+<div data-k="h-orth-mult"><h5>Почему множитель выносится за сумму</h5>
+<p>$\chi_1(x+a)=\chi_1(x)\chi_1(a)$ — определение характера. $\overline{\chi_2(x+a)}=\overline{\chi_2(x)\chi_2(a)}=\overline{\chi_2(x)}\cdot\overline{\chi_2(a)}$ — сопряжение произведения.</p>
+<p>Перемножаем и группируем: $\bigl[\chi_1(a)\overline{\chi_2(a)}\bigr]\cdot\bigl[\chi_1(x)\overline{\chi_2(x)}\bigr]$. Первая скобка не зависит от $x$ — выносим за сумму: $\sigma=c\cdot\sigma$.</p></div>
+
+<div data-k="h-c-ne-1"><h5>Почему $c\ne1$</h5>
+<p>$c=\chi_1(a)\overline{\chi_2(a)}=\chi_1(a)/\chi_2(a)$, так как для числа на окружности сопряжение — это обратное число. Дробь равна 1 только при $\chi_1(a)=\chi_2(a)$, а $a$ выбрано так, чтобы они различались.</p></div>
+
+<div data-k="h-1c"><h5>Почему из $\sigma=c\,\sigma$ следует $\sigma=0$</h5>
+<p>Переносим: $\sigma-c\sigma=(1-c)\sigma=0$. Произведение равно нулю ⇒ один из множителей ноль. $1-c\ne0$, значит $\sigma=0$.</p></div>
+
+<div data-k="h-chi-ab"><h5>Почему $\chi(a)\overline{\chi(b)}=\chi(a-b)$</h5>
+<p>$\overline{\chi(b)}=\chi(-b)$ (<span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-conj-chi">почему</span>), а $\chi(a)\chi(-b)=\chi(a+(-b))=\chi(a-b)$ по определению характера.</p></div>
+
+<div data-k="h-ft-def"><h5>Как вычислить коэффициент Фурье руками</h5>
+<p>Для каждого $a\in A$ берём точку $e(-ra/N)$ на окружности и складываем их как векторы.</p>
+<p>Пример $A=\{0,1\}\subset\mathbb Z_4$, $r=1$: $\widehat A(1)=e(0)+e(-\tfrac14)=1+(-i)=1-i$.</p>
+<p>Если точки «смотрят» в одну сторону — сумма длинная (большой коэффициент). Если разбросаны по кругу — гасят друг друга (маленький).</p></div>
+
+<div data-k="h-ft-Z4"><h5>Откуда $\widehat A(r)=1+(-i)^r$</h5>
+<p>$\widehat A(r)=e(-r\cdot0/4)+e(-r\cdot1/4)=1+e(-\tfrac14)^r=1+(-i)^r$, так как $e(-\tfrac14)=-i$.</p>
+<p>Подставляем $r=0,1,2,3$: $(-i)^r=1,\,-i,\,-1,\,i$, отсюда $\widehat A=(2,\ 1-i,\ 0,\ 1+i)$.</p></div>
+
+<div data-k="h-ft-real"><h5>Почему $\widehat f(-r)=\overline{\widehat f(r)}$ для вещественной $f$</h5>
+<p>$\overline{\widehat f(r)}=\overline{\sum_xf(x)e(-rx/N)}=\sum_x\overline{f(x)}\cdot\overline{e(-rx/N)}=\sum_xf(x)e(rx/N)$. Использовали: сопряжение суммы — сумма сопряжений; $\overline{f(x)}=f(x)$ (вещественное); $\overline{e(t)}=e(-t)$.</p>
+<p>А $\sum_xf(x)e(rx/N)=\sum_xf(x)e(-(-r)x/N)=\widehat f(-r)$. Проверка: $\widehat A(3)=1+i=\overline{1-i}=\overline{\widehat A(1)}$ ✓ ($-1=3$ в $\mathbb Z_4$).</p></div>
+
+<div data-k="h-ft-random"><h5>Почему у случайного множества коэффициенты порядка $\sqrt N$</h5>
+<p>$\widehat A(r)$ — сумма векторов $e(-rx/N)$ по случайно выбранным $x$. При $r\ne0$ их направления разбросаны по кругу и в среднем гасят друг друга, как в случайном блуждании: после $N$ шагов уходим на расстояние порядка $\sqrt N$, а не $N$.</p>
+<p>В примере $\sqrt{101}\approx10$ — как раз $\approx9{,}6$.</p></div>
+
+<div data-k="h-pars-expand"><h5>Что происходит в шаге 2</h5>
+<ol><li>Подставляем $\widehat f(r)=\sum_xf(x)\overline{\chi_r(x)}$ и $\overline{\widehat g(r)}=\sum_y\overline{g(y)}\,\chi_r(y)$ (сопряжение снимает черту с характера и ставит на $g$).</li><li>Произведение двух сумм — <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-factor">двойная сумма</span> по $x,y$.</li><li><span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-swap">Меняем порядок</span>: сумму по $r$ — внутрь; $f(x)\overline{g(y)}$ от $r$ не зависит и выносится. Остаётся $\sum_r\chi_r(y)\overline{\chi_r(x)}$.</li></ol></div>
+
+<div data-k="h-dual"><h5>Почему $\sum_r\chi_r(y)\overline{\chi_r(x)}=N[x=y]$</h5>
+<p>В $\mathbb Z_N$: $\chi_r(y)\overline{\chi_r(x)}=e(ry/N)e(-rx/N)=e(r(y-x)/N)$.</p>
+<ul><li>$x=y$: все $N$ слагаемых равны 1, сумма $N$.</li><li>$x\ne y$: <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-roots">сумма корней из единицы</span>, т.е. 0.</li></ul>
+<p>Запись $N[x=y]$ — это «$N$ при $x=y$ и 0 иначе» (<span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-iverson">обозначение</span>).</p></div>
+
+<div data-k="h-pars-diag"><h5>Как схлопывается двойная сумма</h5>
+<p>После шага 3: $\frac1N\sum_{x,y}f(x)\overline{g(y)}\cdot N[x=y]$. Слагаемые с $x\ne y$ равны нулю, остаются только $y=x$: $\sum_xf(x)\overline{g(x)}$. Множители $\frac1N$ и $N$ сокращаются.</p></div>
+
+<div data-k="h-conv-def"><h5>Как считать свёртку</h5>
+<p>$(A*B)(x)=\sum_yA(y)B(x-y)$: слагаемое равно 1, только если $y\in A$ и $x-y\in B$, т.е. $x=y+(x-y)$ — сумма элемента $A$ и элемента $B$. Значит свёртка считает пары $(a,b)$ с $a+b=x$.</p>
+<p>Пример $A=\{0,1\}$, $B=\{0,2\}$, $x=2$: $y=0$ — $2-0=2\in B$ ✓; $y=1$ — $1\notin B$. Итого $(A*B)(2)=1$: одно представление $2=0+2$.</p></div>
+
+<div data-k="h-conv-sub"><h5>Замена $z=x-y$ подробно</h5>
+<p>Сумма идёт по всем парам $(x,y)$. Зафиксируем $y$: когда $x$ пробегает группу, $z=x-y$ тоже пробегает группу (<span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-bij">сдвиг</span>). Значит пары $(y,z)$ пробегают все пары, и $x=y+z$:</p>
+<p>$\sum_x\sum_yf(y)g(x-y)\overline{\chi(x)}=\sum_y\sum_zf(y)g(z)\overline{\chi(y+z)}$, а $\overline{\chi(y+z)}=\overline{\chi(y)}\,\overline{\chi(z)}$.</p></div>
+
+<div data-k="h-conv-Z4"><h5>$A*A$ в $\mathbb Z_4$ для $A=\{0,1\}$</h5>
+<p>Пары и суммы: $0+0=0$, $0+1=1$, $1+0=1$, $1+1=2$. Значит $(A*A)=(1,2,1,0)$ на $0,1,2,3$. Проверка: $\widehat{A*A}(0)=1+2+1+0=4=\widehat A(0)^2$ ✓.</p></div>
+
+<div data-k="h-E-r2"><h5>Почему четвёрок с суммой $x$ ровно $r(x)^2$</h5>
+<p>Выбираем пару $(a_1,a_2)$ с $a_1+a_2=x$ — $r(x)$ способов, и независимо пару $(a_3,a_4)$ с той же суммой — ещё $r(x)$ способов. Итого $r(x)\cdot r(x)$.</p>
+<p>Пример $\{0,1,2\}$, $x=2$: пары $(0,2),(1,1),(2,0)$, $r=3$, четвёрок $9$.</p></div>
+
+<div data-k="h-E-CS"><h5>Почему $E(A)\ge|A|^4/|A+A|$</h5>
+<p>$\sum_xr(x)=|A|^2$ (каждая пара учтена один раз), и $r(x)\ne0$ только на $A+A$. <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-cs">Коши–Буняковский</span> для $k=|A+A|$ слагаемых: $\bigl(\sum r\bigr)^2\le|A+A|\sum r^2$, т.е. $|A|^4\le|A+A|\cdot E(A)$.</p>
+<p>Пример $\{0,1,2\}$: $81/5=16{,}2\le19$ ✓.</p></div>
+
+<div data-k="h-abs-pow"><h5>Почему $|\widehat A^2|^2=|\widehat A|^4$</h5>
+<p>Модуль произведения — произведение модулей: $|z^2|=|z|^2$, значит $|z^2|^2=|z|^4$. Пример: $z=1-i$, $|z|^2=2$; $z^2=-2i$, $|z^2|^2=4=2^2$ ✓.</p></div>
+
+<div data-k="h-drop"><h5>Почему можно оставить одно слагаемое</h5>
+<p>Все слагаемые $|\widehat A(r)|^4\ge0$. Если выбросить неотрицательные слагаемые, сумма не увеличится: $\sum_r|\widehat A(r)|^4\ge|\widehat A(0)|^4=|A|^4$.</p></div>
+
+<div data-k="h-ind-zero"><h5>Индикатор нуля через характеры</h5>
+<p>Выражение $\frac1N\sum_re(-rs/N)$: при $s=0$ все слагаемые равны 1, получаем $\frac1N\cdot N=1$; при $s\ne0$ — <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-roots">сумма корней из единицы</span>, т.е. 0. Значит оно равно $[s=0]$.</p>
+<p>Зачем: условие «сумма равна нулю» превращается в среднее экспонент, а экспонента суммы распадается в произведение экспонент.</p></div>
+
+<div data-k="h-count-expand"><h5>Что происходит в шаге 2</h5>
+<p>Подставили $[a_1+\dots+a_k=0]=\frac1N\sum_re(-r(a_1+\dots+a_k)/N)$ и вынесли сумму по $r$ наружу (<span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-swap">перестановка сумм</span>).</p>
+<p>Ключ: $e(-r(a_1+\dots+a_k)/N)=e(-ra_1/N)\cdots e(-ra_k/N)$, и каждый множитель зависит только от своего $a_j$. Пример $k=2$: $\sum_{a_1,a_2}A_1(a_1)e(-ra_1/N)\,A_2(a_2)e(-ra_2/N)=\widehat{A_1}(r)\,\widehat{A_2}(r)$.</p></div>
+
+<div data-k="h-C-2r"><h5>Откуда $\widehat C(-2r)$</h5>
+<p>Уравнение $x+y-2z=0$, т.е. «$a_3$» равно $-2z$. Множитель для $z$: $\sum_zC(z)e(-r\cdot(-2z)/N)=\sum_zC(z)e(-(-2r)z/N)=\widehat C(-2r)$ — коэффициент Фурье в точке $-2r$.</p></div>
+
+<div data-k="h-sin"><h5>Почему $|1-e(\theta)|=2|\sin\pi\theta|\ge4\|\theta\|$</h5>
+<p>$1-e(\theta)=e(\tfrac\theta2)\bigl(e(-\tfrac\theta2)-e(\tfrac\theta2)\bigr)=e(\tfrac\theta2)\cdot(-2i\sin\pi\theta)$. Модуль $e(\theta/2)$ равен 1, остаётся $2|\sin\pi\theta|$. Геометрически — длина хорды между точками $1$ и $e(\theta)$.</p>
+<p>Далее $|\sin\pi\theta|=\sin(\pi\|\theta\|)\ge2\|\theta\|$: на отрезке $[0,\frac12]$ график $\sin\pi t$ лежит выше прямой $2t$ (они совпадают в концах, а синус там выпуклый вверх). Итого $\ge4\|\theta\|$.</p></div>
+
+<div data-k="h-max-out"><h5>Вынесение максимума</h5>
+<p>Если $|a_r|\le M$ для всех $r$ в сумме, то $\bigl|\sum_ra_rb_r\bigr|\le\sum_r|a_r||b_r|\le M\sum_r|b_r|$ (<span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-tri">неравенство треугольника</span>).</p>
+<p>Здесь $a_r=\widehat A(r)$ при $r\ne0$, и $M=\alpha N$ по определению равномерности; после деления на $N$ остаётся $\alpha$.</p></div>
+
+<div data-k="h-balance"><h5>Балансовая функция $A-\delta$</h5>
+<p>$f_A(x)=1-\delta$ на $A$ и $-\delta$ вне $A$. Сумма значений: $|A|(1-\delta)-(N-|A|)\delta=|A|-\delta N=0$.</p>
+<p>Пример $N=4$, $A=\{0,1\}$, $\delta=\frac12$: $f_A=(\frac12,\frac12,-\frac12,-\frac12)$, $\widehat{f_A}=(0,\ 1-i,\ 0,\ 1+i)$ — пик в нуле исчез, остальное как у $\widehat A$.</p></div>
+
+<div data-k="h-interval"><h5>Фурье половины $\mathbb Z_N$</h5>
+<p>$A=\{0,\dots,m-1\}$, $m=N/2$. По <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-geom">геометрической прогрессии</span>: $|\widehat A(1)|=\frac{|1-e(-m/N)|}{|1-e(-1/N)|}=\frac{|1-(-1)|}{2\sin(\pi/N)}=\frac1{\sin(\pi/N)}$.</p>
+<p>При больших $N$: $\sin(\pi/N)\approx\pi/N$, отсюда $|\widehat A(1)|\approx N/\pi\approx0{,}32N$.</p></div>
+
+<div data-k="h-planch-AP"><h5>Планшерель для $|A\cap P|$</h5>
+<p>$A(x)P(x)=1$ ровно при $x\in A\cap P$, поэтому $|A\cap P|=\sum_xA(x)P(x)$ (<span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-ind">индикаторы</span>). Это скалярное произведение $\sum_xf(x)\overline{g(x)}$ с $f=A$, $g=P$ (черта над вещественной $P$ ничего не меняет).</p>
+<p>По Планшерелю $=\frac1N\sum_r\widehat A(r)\overline{\widehat P(r)}$. Слагаемое $r=0$: $\frac{|A|\cdot|P|}N=\delta|P|$.</p></div>
+
+<div data-k="h-perp"><h5>Что такое $H^\perp$</h5>
+<p>Все векторы $r$, «перпендикулярные» каждому вектору из $H$: $\langle r,h\rangle=0$ по модулю $p$.</p>
+<p>Пример $\mathbb F_3^2$, $H=\{(0,t)\}$: $\langle r,(0,t)\rangle=r_2t$ равно 0 при всех $t$ ⇔ $r_2=0$. Значит $H^\perp=\{(s,0)\}$. Всегда $|H|\cdot|H^\perp|=N$.</p></div>
+
+<div data-k="h-char-on-H"><h5>Почему это нетривиальный характер группы $H$</h5>
+<p>$H$ — подгруппа (сумма векторов из $H$ снова в $H$). Функция $\psi(x)=e(-\langle r,x\rangle/p)$ мультипликативна: $\psi(x+y)=\psi(x)\psi(y)$, так как $\langle r,x+y\rangle=\langle r,x\rangle+\langle r,y\rangle$. Значит на $H$ она — характер.</p>
+<p>Нетривиальный, если $r\notin H^\perp$: есть $h\in H$ с $\langle r,h\rangle\ne0$, тогда $\psi(h)\ne1$. По ортогональности сумма нетривиального характера по группе равна 0.</p></div>
+
+<div data-k="h-order2"><h5>Элемент порядка 2</h5>
+<p>Ненулевой $x$ с $x+x=0$. В $\mathbb Z_4$ это $2$; в $\mathbb F_2^n$ — любой ненулевой вектор.</p>
+<p>В $\mathbb Z_N$ при нечётном $N$ и в $\mathbb F_3^n$ таких нет: из $2x=0$ следует $x=0$, потому что на 2 можно <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-mod">поделить</span> (в $\mathbb F_3$: $2^{-1}=2$, так как $2\cdot2=4=1$).</p></div>
+
+<div data-k="h-cnt-r0"><h5>Главный член ($r=0$)</h5>
+<p>$\widehat A(0)=|A|=\delta N$, $\widehat B(0)=\beta N$, $\widehat C(-0)=\gamma N$. Значит $\frac1N\cdot\delta N\cdot\beta N\cdot\gamma N=\delta\beta\gamma N^2$.</p>
+<p>Смысл: пар $(x,y)\in A\times B$ ровно $\delta\beta N^2$, и «вероятность», что середина $z=(x+y)/2$ попадёт в $C$, равна $\gamma$.</p></div>
+
+<div data-k="h-2r-bij"><h5>Почему $r\mapsto-2r$ — биекция</h5>
+<p>Нужно, чтобы $-2r=-2r'$ влекло $r=r'$, т.е. $2(r-r')=0\Rightarrow r=r'$ — это и есть «нет <span class="h" role="button" tabindex="0" aria-expanded="false" data-k="h-order2">элементов порядка 2</span>».</p>
+<p>Пример $\mathbb Z_5$: $r=0,1,2,3,4\mapsto0,3,1,4,2$ — все разные. В $\mathbb Z_4$: $0,2,0,2$ — не биекция. Поэтому $\sum_r|\widehat C(-2r)|^2$ — та же сумма $\sum_s|\widehat C(s)|^2=N|C|$, только в другом порядке.</p></div>
+
+<div data-k="h-cnt-alpha"><h5>Арифметика выбора $\alpha$</h5>
+<p>Ошибка $\le\alpha\sqrt{\beta\gamma}N^2$. Подставляем $\alpha=\frac{\delta\sqrt{\beta\gamma}}2$: $\frac{\delta\sqrt{\beta\gamma}}2\cdot\sqrt{\beta\gamma}\,N^2=\frac{\delta\beta\gamma}2N^2$ — ровно половина главного члена.</p>
+<p>Значит $\sigma\ge\delta\beta\gamma N^2-\frac12\delta\beta\gamma N^2=\frac12\delta\beta\gamma N^2$.</p></div>
+
+<div data-k="h-N-cond"><h5>Откуда условие на $N$</h5>
+<p>Хотим, чтобы решений было больше, чем тривиальных: $\frac12\delta\beta\gamma N^2>\delta N$. Делим на $\delta N>0$: $\frac12\beta\gamma N>1$ ⇔ $N>\frac2{\beta\gamma}$.</p>
+<p>При $B=C=A$ ($\beta=\gamma=\delta$): $N>2\delta^{-2}$, а решений $\ge\delta^3N^2/2$.</p></div>
+
+<div data-k="h-trivial"><h5>Тривиальные решения</h5>
+<p>Решение с $x=y=z$ подходит для любого $x$, лежащего сразу в $A$, $B$ и $C$ ($x+x=2x$). Таких не больше $|A\cap B\cap C|\le|A|=\delta N$.</p></div>
+
+<div data-k="h-cosets"><h5>Три параллельные гиперплоскости</h5>
+<p>При $r\ne0$ значение $\langle x,r\rangle$ — одно из $0,1,2$; это делит $\mathbb F_3^n$ на три части по $N/3$ точек. $H_0$ — подпространство, $H_1,H_2$ — его сдвиги.</p>
+<p>Пример $\mathbb F_3^2$, $r=(1,0)$: $H_j=\{x_1=j\}$ — три «столбца» по 3 точки.</p></div>
+
+<div data-k="h-fhat-cosets"><h5>Разбиение суммы по слоям</h5>
+<p>$\widehat f(r)=\sum_xf(x)\,\omega^{-\langle x,r\rangle}$. Делим сумму на три части по слоям $H_j$. На $H_j$ множитель равен $\omega^{-j}$ и выносится: $\widehat f(r)=\sum_j\omega^{-j}\sum_{x\in H_j}f(x)=\sum_j\omega^{-j}a_j$.</p>
+<p>$a_j=\sum_{x\in H_j}(A(x)-\delta)=|A\cap H_j|-\delta|H_j|$ — «избыток» точек $A$ в слое по сравнению со средним.</p></div>
+
+<div data-k="h-avg"><h5>Если сумма большая, одно слагаемое большое</h5>
+<p>Если сумма трёх чисел $\ge S$, то хотя бы одно из них $\ge S/3$: иначе все три меньше $S/3$ и сумма меньше $S$.</p></div>
+
+<div data-k="h-tt"><h5>Трюк $|t|+t$</h5>
+<p>Если $t>0$: $|t|+t=2t$. Если $t\le0$: $|t|+t=0$. Пример: $t=3\Rightarrow6$; $t=-3\Rightarrow0$.</p>
+<p>Значит, если $|a|+a\ge c>0$, то $a>0$ и $2a\ge c$, т.е. $a\ge c/2$. Так из «большой по модулю» получается «большой и положительный».</p></div>
+
+<div data-k="h-N6"><h5>Почему $\frac{\alpha N}6=\frac\alpha2|H|$</h5>
+<p>$|H|=N/3$, поэтому $\frac{\alpha N}6=\frac\alpha2\cdot\frac N3=\frac\alpha2|H|$. Тогда $|A\cap H_{j_0}|=\delta|H|+a_{j_0}\ge(\delta+\frac\alpha2)|H|$.</p></div>
+
+<div data-k="h-line"><h5>Почему в $\mathbb F_3$ $x+y=2z\iff x+y+z=0$</h5>
+<p>В $\mathbb F_3$ $2=-1$ (так как $2+1=3=0$). Значит $2z=-z$, и $x+y=2z\iff x+y+z=0$.</p>
+<p>Точки $x,z,y$ — прогрессия: $z-x=y-z$. В $\mathbb F_3^n$ это три точки на одной прямой.</p></div>
+
+<div data-k="h-trans"><h5>Почему сдвиг и пересечение не создают прогрессий</h5>
+<p>Пусть $x',y',z'\in A_{i+1}=(A_i-x)\cap H$ и $x'+y'=2z'$ нетривиально. Тогда $x'+x,\ y'+x,\ z'+x\in A_i$ и $(x'+x)+(y'+x)=2(z'+x)$ — нетривиальная прогрессия в $A_i$. Противоречие.</p>
+<p>Сдвиг нужен, чтобы перейти от смежного класса $H+x$ к подпространству $H$ — снова группе.</p></div>
+
+<div data-k="h-iso"><h5>Почему $H_i\cong\mathbb F_3^{n-i}$</h5>
+<p>Подпространство размерности $n-i$ имеет базис из $n-i$ векторов; координаты в этом базисе дают изоморфизм с $\mathbb F_3^{n-i}$. Поэтому все леммы применяются к $A_i\subseteq H_i$ как к множеству в $\mathbb F_3^{n-i}$, где $N_i=3^{n-i}$.</p></div>
+
+<div data-k="h-steps"><h5>Сколько шагов нужно, чтобы удвоить плотность</h5>
+<p>Пока плотность между $D$ и $2D$, каждый шаг прибавляет $\ge D^2/4$. Чтобы прибавить $D$, нужно не больше $D/(D^2/4)=4/D$ шагов.</p>
+<p>Пример $\delta=0{,}1$: от $0{,}1$ до $0{,}2$ — не больше 40 шагов, от $0{,}2$ до $0{,}4$ — 20, от $0{,}4$ до $0{,}8$ — 10, дальше 5… Всего $\le80=8/\delta$.</p></div>
+
+<div data-k="h-Hsize"><h5>Размер пространства после $i$ шагов</h5>
+<p>Каждый шаг — переход к гиперплоскости, размер делится на 3: $|H_i|=N/3^i$. При $i\le8/\delta$: $|H_i|\ge N/3^{8/\delta}=3^{-8/\delta}N$.</p></div>
+
+<div data-k="h-logs"><h5>Как из неравенства получить $\delta\le C/n$</h5>
+<p>Имеем $N\le2\delta^{-2}3^{8/\delta}$. Логарифмируем: $\ln N\le\ln2+2\ln\frac1\delta+\frac{8\ln3}\delta$.</p>
+<p>Так как $\ln2\le\frac1\delta$ и $\ln\frac1\delta\le\frac1\delta$, правая часть $\le\frac{3+8\ln3}{\delta}=\frac C\delta$. Получаем $\delta\le\frac C{\ln N}=\frac{C}{n\ln3}$, т.е. $|A|=\delta N\le C'\frac{3^n}n$.</p></div>
+
+<div data-k="h-alpha-choice"><h5>Почему $\alpha=\delta^2/2$</h5>
+<p>В лемме о подсчёте $\alpha=\frac{\delta\sqrt{\beta\gamma}}2$. При $B=C=A$: $\beta=\gamma=\delta$, $\sqrt{\delta\cdot\delta}=\delta$, получаем $\alpha=\frac{\delta^2}2$. Прирост из леммы о приросте: $\frac\alpha2=\frac{\delta^2}4$.</p></div>
+
+<div data-k="h-inverse"><h5>Что такое $a^{-1}$ и $r/a$ в $\mathbb Z_N$</h5>
+<p>$a^{-1}$ — число, для которого $a\cdot a^{-1}\equiv1\pmod N$ (<span class="h" role="button" tabindex="0" aria-expanded="false" data-k="b-mod">подробнее</span>). Запись $r/a$ значит $r\cdot a^{-1}$.</p>
+<p>Пример $N=7$, $a=3$: $a^{-1}=5$, и $r/a$ при $r=2$ — это $2\cdot5=10\equiv3$. Проверка: $3\cdot3=9\equiv2$ ✓.</p></div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+ const V={t:document.getElementById('v-t'),w5:document.getElementById('v-w5'),glossary:document.getElementById('v-glossary'),basics:document.getElementById('v-basics')};
+ const src={};for(const d of document.querySelectorAll('#hints>[data-k]'))src[d.dataset.k]=d;
+ const bl=document.getElementById('basics-list');
+ for(const k in src){if(!k.startsWith('b-'))continue;const sec=document.createElement('section');sec.className='bas';sec.id='basics-'+k;sec.innerHTML=src[k].innerHTML;bl.appendChild(sec)}
+ function tog(t){
+  if(t._h){t._h.remove();t._h=null;t.classList.remove('open');t.setAttribute('aria-expanded','false');return}
+  const d=src[t.dataset.k];if(!d)return;
+  const box=document.createElement('div');box.className='hint';
+  box.innerHTML='<button type="button" class="hx" aria-label="Закрыть пояснение">×</button>'+d.innerHTML+(t.dataset.k.startsWith('b-')?'<p class="more"><a href="#basics-'+t.dataset.k+'">Все основы →</a></p>':'');
+  box._t=t;
+  const c=t.closest('li,p,.ex,.stmt,td,dd,.cond,.trick,details>div')||t.parentElement;
+  c.appendChild(box);t._h=box;t.classList.add('open');t.setAttribute('aria-expanded','true');
+ }
+ document.addEventListener('click',e=>{
+  const x=e.target.closest('.hx');if(x){const b=x.closest('.hint');if(b&&b._t)tog(b._t);return}
+  const t=e.target.closest('.h');if(t&&!e.target.closest('a')){e.preventDefault();tog(t)}
+ });
+ document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.h');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(t)}});
+ const navs=[...document.querySelectorAll('#nav a')];
+ function viewOf(h){
+  if(h.startsWith('w5'))return 'w5';
+  if(h==='glossary')return 'glossary';
+  if(h.startsWith('basics'))return 'basics';
+  return 't';
+ }
+ function route(){
+  const h=decodeURIComponent(location.hash.slice(1))||'t';
+  const v=viewOf(h);
+  for(const k in V)V[k].hidden=(k!==v);
+  const exact=navs.some(a=>a.getAttribute('href').slice(1)===h);
+  for(const a of navs){const ah=a.getAttribute('href').slice(1);a.classList.toggle('on',exact?ah===h:ah===v)}
+  const el=(h!==v)?document.getElementById(h):null;
+  if(el){requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}else{window.scrollTo(0,0)}
+ }
+ window.addEventListener('hashchange',route);
+ route();
+
+ const q=document.getElementById('q'),wk=document.getElementById('wk'),imp=document.getElementById('imp'),prf=document.getElementById('prf');
+ const rows=[...document.querySelectorAll('#cs tbody tr')];
+ const none=document.getElementById('none');
+ function filt(){
+  const s=q.value.trim().toLowerCase();let n=0;
+  for(const r of rows){
+   const ok=(!wk.value||r.dataset.w===wk.value)&&(!imp.checked||r.dataset.imp==='3')&&(!prf.checked||r.dataset.pr==='1')&&(!s||r.textContent.toLowerCase().includes(s));
+   r.hidden=!ok;if(ok)n++;
+  }
+  none.hidden=n>0;
+ }
+ for(const c of [q,wk,imp,prf])c.addEventListener('input',filt);
+ const heads=[...document.querySelectorAll('#cs thead th')].map(t=>t.textContent);
+ for(const r of rows)[...r.cells].forEach((c,i)=>c.dataset.l=heads[i]||'');
+
+ function math(){
+  if(!window.renderMathInElement)return;
+  try{renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','input']});}catch(e){}
+ }
+ math();
+}
+</script>
+</body>
+</html>
